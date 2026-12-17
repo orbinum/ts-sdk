@@ -1,0 +1,37 @@
+import { bigintFormatUnits, isBigIntLikeInteger, normalizeDecimalForDisplay } from '../decimal';
+import type { FormatOptions } from './format-options';
+
+const MAX_RAW_LENGTH = 100;
+
+/**
+ * A raw on-chain amount, in the smallest unit, for people: thousands grouped with
+ * commas, a dot for the decimal point, trailing zeros trimmed, and the symbol appended.
+ *
+ * Takes a bigint, a decimal or `0x` integer string, or an integer number: always the
+ * smallest unit, never an already-decimal amount, so how an input is spelled never
+ * changes its scale. Bigint arithmetic only, so nothing past 2^53 loses precision.
+ * Anything else (a fraction, grouped digits, scientific notation, a leading `+`, more
+ * than `MAX_RAW_LENGTH` characters) and `null` render as zero: a balance nobody can
+ * explain is worse than a visible zero.
+ */
+export function formatBalance(
+    raw: string | bigint | number | null | undefined,
+    options: FormatOptions = {}
+): string {
+    const { decimals = 18, symbol = 'ORB', showSymbol = true, precision = 6 } = options;
+    const zero = showSymbol ? `0 ${symbol}` : '0';
+    if (raw === null || raw === undefined) return zero;
+    if (typeof raw === 'number' && !Number.isInteger(raw)) return zero;
+    const rawStr = String(raw).trim();
+    if (!rawStr || rawStr.length > MAX_RAW_LENGTH || !isBigIntLikeInteger(rawStr)) return zero;
+    try {
+        const formatted = normalizeDecimalForDisplay(
+            bigintFormatUnits(BigInt(rawStr), decimals),
+            precision
+        );
+        if (!formatted || formatted === '0' || formatted === '-0') return zero;
+        return showSymbol ? `${formatted} ${symbol}` : formatted;
+    } catch {
+        return zero;
+    }
+}
