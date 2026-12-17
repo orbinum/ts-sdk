@@ -8,7 +8,7 @@ is in a **finalized** block.
 ## On Node: `verifyPqPaymentProof`
 
 ```ts
-import { checkPqRecipient, OrbinumClient, verifyPqPaymentProof } from '@orbinum/sdk';
+import { checkPqRecipient, OrbinumClient, verifyPqPaymentProof } from '@orbinum/ts-sdk';
 
 const client = await OrbinumClient.connect({ substrateWs: 'wss://your-node' });
 const result = await verifyPqPaymentProof(order.paymentProof, {

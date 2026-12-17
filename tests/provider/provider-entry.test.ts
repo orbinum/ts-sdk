@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * `@orbinum/sdk/provider` is what a dapp imports, and it promises no peer at
+ * `@orbinum/ts-sdk/provider` is what a dapp imports, and it promises no peer at
  * runtime: a dapp that only talks to the wallet must not need polkadot-api. Checked on
  * the built files, which are what a dapp receives; the test is skipped until
  * `npm run build` has written them (`npm run check` builds before it tests).

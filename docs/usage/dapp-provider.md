@@ -1,6 +1,6 @@
 # Connect a dapp to Orbinum Wallet
 
-`@orbinum/sdk/provider` is what a dapp needs to talk to the wallet, and nothing else: it
+`@orbinum/ts-sdk/provider` is what a dapp needs to talk to the wallet, and nothing else: it
 loads no peer, so a dapp that only talks to the wallet does not need `polkadot-api`.
 
 The wallet gives every account two public faces with **separate balances**:
@@ -16,7 +16,7 @@ Every payment and every signature is approved by the user in the wallet.
 For what EIP-1193 has no words for: public ORB transfers, private payments, private calls.
 
 ```ts
-import { waitForOrbinumProvider, providerRpcErrorOf } from '@orbinum/sdk/provider';
+import { waitForOrbinumProvider, providerRpcErrorOf } from '@orbinum/ts-sdk/provider';
 
 const orbinum = await waitForOrbinumProvider(); // null: the wallet is not installed
 if (!orbinum) return showInstallLink();
@@ -67,7 +67,7 @@ it by that, not through `window.ethereum`, which another wallet may hold:
 
 ```ts
 import { createWalletClient, custom } from 'viem';
-import { getOrbinumEip1193Provider } from '@orbinum/sdk/provider';
+import { getOrbinumEip1193Provider } from '@orbinum/ts-sdk/provider';
 
 const provider = await getOrbinumEip1193Provider();
 const client = createWalletClient({ transport: custom(provider!) });

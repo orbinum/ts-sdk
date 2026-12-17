@@ -91,11 +91,11 @@ jobs:
                     echo "tag_exists=false" >> "$GITHUB_OUTPUT"
                   fi
 
-                  if npm view "@orbinum/sdk@${{ steps.version.outputs.version }}" version >/dev/null 2>&1; then
-                    echo "⚠️  @orbinum/sdk@${{ steps.version.outputs.version }} is already on npm — nothing to release."
+                  if npm view "@orbinum/ts-sdk@${{ steps.version.outputs.version }}" version >/dev/null 2>&1; then
+                    echo "⚠️  @orbinum/ts-sdk@${{ steps.version.outputs.version }} is already on npm — nothing to release."
                     echo "published=true" >> "$GITHUB_OUTPUT"
                   else
-                    echo "✅ @orbinum/sdk@${{ steps.version.outputs.version }} is not on npm yet."
+                    echo "✅ @orbinum/ts-sdk@${{ steps.version.outputs.version }} is not on npm yet."
                     echo "published=false" >> "$GITHUB_OUTPUT"
                   fi
 
@@ -204,7 +204,7 @@ jobs:
               run: |
                   TAG=${{ needs.verify.outputs.tag }}
                   mkdir -p release
-                  tar -czf "release/orbinum-sdk-${TAG}.tar.gz" dist/
+                  tar -czf "release/orbinum-ts-sdk-${TAG}.tar.gz" dist/
                   cp dist-wasm/orbinum-verify.wasm release/
                   (cd release && sha256sum ./*.tar.gz ./*.wasm > "checksums-${TAG}.txt")
                   ls -lh release/
@@ -243,12 +243,12 @@ jobs:
                     echo "## Install"
                     echo ""
                     echo '```sh'
-                    echo "pnpm add @orbinum/sdk@${{ needs.verify.outputs.version }}"
+                    echo "pnpm add @orbinum/ts-sdk@${{ needs.verify.outputs.version }}"
                     echo '```'
                     echo ""
                     echo "## Release Assets"
                     echo ""
-                    echo "- \`orbinum-sdk-${{ needs.verify.outputs.tag }}.tar.gz\` — compiled dist (ESM + CJS + types)"
+                    echo "- \`orbinum-ts-sdk-${{ needs.verify.outputs.tag }}.tar.gz\` — compiled dist (ESM + CJS + types)"
                     echo "- \`orbinum-verify.wasm\` — payment-proof check as a WASI command, for backends not on Node (JSON on stdin and stdout)"
                     echo "- \`checksums-${{ needs.verify.outputs.tag }}.txt\` — SHA-256 checksums"
                   } > release_notes.md
@@ -308,6 +308,6 @@ jobs:
             - name: Publish to npm
               run: |
                   pnpm publish --no-git-checks --access public --provenance
-                  echo "✅ Published @orbinum/sdk@${{ needs.verify.outputs.version }} to npm"
+                  echo "✅ Published @orbinum/ts-sdk@${{ needs.verify.outputs.version }} to npm"
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

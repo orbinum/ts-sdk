@@ -6,7 +6,7 @@
  * `SubstrateSigner` is polkadot-api 3's `TxCreator`, which creates the transaction and
  * owns the key while doing so; `getSubstrateSigner` builds one from a raw keypair
  * (servers, tests, any host with no extension). Browser wallet extensions are
- * `@orbinum/sdk/browser`.
+ * `@orbinum/ts-sdk/browser`.
  */
 export {
     AccountId,

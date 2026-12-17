@@ -13,7 +13,7 @@ foundation → protocol → chain → provider
 | `foundation/` | Encoding (hex, bytes, base64), addresses (account, EVM, post-quantum, Solana, mapping), balance and amount text, low-level crypto (field, Poseidon1, WebCrypto) |
 | `protocol/` | What anyone may compute about the pool: PQ notes, `orbpq1` addresses, the memo formats, payment proofs and requests, forest geometry, Merkle paths, bound spends, node error codes |
 | `chain/` | `OrbinumClient`: the Substrate and EVM clients, RPC, each pallet's module, transaction submission and results, refusal codes, the runtime's generated event fields |
-| `provider/` | The dapp-facing entry (`@orbinum/sdk/provider`): `window.orbinum`, EIP-1193 and EIP-6963, the provider errors and the guards on their params |
+| `provider/` | The dapp-facing entry (`@orbinum/ts-sdk/provider`): `window.orbinum`, EIP-1193 and EIP-6963, the provider errors and the guards on their params |
 
 `tests/layering.test.ts` enforces two rules, by the path each relative import resolves to:
 

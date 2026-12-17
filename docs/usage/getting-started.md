@@ -3,12 +3,12 @@
 ## Installation
 
 ```bash
-npm install @orbinum/sdk polkadot-api @polkadot/util-crypto
+npm install @orbinum/ts-sdk polkadot-api @polkadot/util-crypto
 ```
 
 Both peers are required: the bundle imports them when it loads, so any import
-of `@orbinum/sdk` fails without them, whatever you use from it. The
-`@orbinum/sdk/provider` entry needs neither (see [Connect a dapp](dapp-provider.md)).
+of `@orbinum/ts-sdk` fails without them, whatever you use from it. The
+`@orbinum/ts-sdk/provider` entry needs neither (see [Connect a dapp](dapp-provider.md)).
 
 ## Requirements
 
@@ -23,9 +23,9 @@ of `@orbinum/sdk` fails without them, whatever you use from it. The
 
 | Import                  | What it is                                                |
 | ----------------------- | --------------------------------------------------------- |
-| `@orbinum/sdk`          | Chain access, encoding, PQ notes, payment proofs          |
-| `@orbinum/sdk/browser`  | Connecting a Substrate browser extension (`injectedWeb3`) |
-| `@orbinum/sdk/provider` | Connecting a dapp to Orbinum Wallet — no peer at runtime  |
+| `@orbinum/ts-sdk`          | Chain access, encoding, PQ notes, payment proofs          |
+| `@orbinum/ts-sdk/browser`  | Connecting a Substrate browser extension (`injectedWeb3`) |
+| `@orbinum/ts-sdk/provider` | Connecting a dapp to Orbinum Wallet — no peer at runtime  |
 
 Each entry ships as ESM (`.mjs`), CommonJS (`.js`) and type declarations.
 
@@ -42,7 +42,7 @@ The layers and the rule between them are in [Architecture](../development/archit
 ## Talk to a node
 
 ```ts
-import { OrbinumClient } from '@orbinum/sdk';
+import { OrbinumClient } from '@orbinum/ts-sdk';
 
 const client = await OrbinumClient.connect({
     substrateWs: 'ws://localhost:9944',

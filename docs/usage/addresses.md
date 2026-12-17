@@ -3,7 +3,7 @@
 ## Public accounts
 
 ```ts
-import { isSubstrateAddress, isEvmAddress, evmToSubstrate, formatBalance } from '@orbinum/sdk';
+import { isSubstrateAddress, isEvmAddress, evmToSubstrate, formatBalance } from '@orbinum/ts-sdk';
 
 isEvmAddress('0xabc…'); // → boolean
 evmToSubstrate('0xabc…'); // → SS58 string
@@ -22,7 +22,7 @@ address, so whoever hands the bundle over (a payment request, a contact list, a 
 cannot substitute their own.
 
 ```ts
-import { checkPqRecipient } from '@orbinum/sdk';
+import { checkPqRecipient } from '@orbinum/ts-sdk';
 
 const payee = checkPqRecipient('orbpq1…', bundleHex); // null: not this address's bundle
 ```

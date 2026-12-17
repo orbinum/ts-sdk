@@ -31,7 +31,7 @@ failed, only on `main` and only if CI passed on its tip.
    releasing.
 2. **Build.** Builds `dist/` and takes the `orbinum-verify.wasm` CI tested, not a new
    build.
-3. **Package.** `orbinum-sdk-v<version>.tar.gz` (the compiled `dist/`), the wasm module and
+3. **Package.** `orbinum-ts-sdk-v<version>.tar.gz` (the compiled `dist/`), the wasm module and
    their SHA-256 checksums, all attested (`gh attestation verify … -R orbinum/ts-sdk`).
 4. **Tag and GitHub release.** Tags the commit unless the tag is already there, so a retry
    gets past it, and publishes the release with those assets.

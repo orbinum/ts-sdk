@@ -1,4 +1,4 @@
-/** @orbinum/sdk, the public API: what a consumer that does NOT custody keys needs. Chain access, encoding, address handling, note types, PQ addresses and payment proofs; nothing here derives or handles a spending key. Three layers, in dependency order: foundation (encoding, crypto, formatting), protocol (what a note is, offline) and chain (talking to a node). Environment-agnostic: a browser tab, an extension service worker, React Native, Node and Cloudflare Workers all run it. */
+/** @orbinum/ts-sdk, the public API: what a consumer that does NOT custody keys needs. Chain access, encoding, address handling, note types, PQ addresses and payment proofs; nothing here derives or handles a spending key. Three layers, in dependency order: foundation (encoding, crypto, formatting), protocol (what a note is, offline) and chain (talking to a node). Environment-agnostic: a browser tab, an extension service worker, React Native, Node and Cloudflare Workers all run it. */
 export {
     accountIdHexToSs58,
     addressToAccountIdHex,

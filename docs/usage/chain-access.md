@@ -34,7 +34,7 @@ Show the balance the node holds, at its best block. An indexer's copy trails the
 read it for history, and the node for what to show.
 
 ```ts
-import { EvmClient, readAccountBalance } from '@orbinum/sdk';
+import { EvmClient, readAccountBalance } from '@orbinum/ts-sdk';
 
 // One JSON-RPC call (state_getStorage) over HTTP: no WebSocket opened.
 const { free } = await readAccountBalance(new EvmClient('http://localhost:9933'), '5F…');
@@ -60,7 +60,7 @@ Spends of the shielded pool are not built here: they need the wallet root (see
 ## Forest geometry
 
 ```ts
-import { isValidLeafIndex, treeIdOf, LEAVES_PER_TREE } from '@orbinum/sdk';
+import { isValidLeafIndex, treeIdOf, LEAVES_PER_TREE } from '@orbinum/ts-sdk';
 
 isValidLeafIndex(leafIndex); // a leaf index from an untrusted source is real?
 treeIdOf({ leafIndex }); // which forest tree that leaf lives in

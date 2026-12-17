@@ -1,6 +1,6 @@
 /**
- * `@orbinum/sdk/provider`: how a dapp talks to Orbinum Wallet. Its own entry, with
- * no peer at runtime: a dapp installs `@orbinum/sdk` and imports this without
+ * `@orbinum/ts-sdk/provider`: how a dapp talks to Orbinum Wallet. Its own entry, with
+ * no peer at runtime: a dapp installs `@orbinum/ts-sdk` and imports this without
  * loading polkadot-api. The wallet implements what is described here; the dapp finds it
  * (`discovery`) and calls it: `window.orbinum` (`orbinum`) or its EIP-1193 provider
  * (`eip1193`, announced through `eip6963`), every request checked by shape (`guards`)

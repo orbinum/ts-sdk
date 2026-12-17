@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to `@orbinum/sdk` will be documented in this file.
+All notable changes to `@orbinum/ts-sdk` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.1.0] - 2026-12-16
 
-The first release of `@orbinum/sdk`, the public TypeScript SDK for Orbinum, post-quantum
+The first release of `@orbinum/ts-sdk`, the public TypeScript SDK for Orbinum, post-quantum
 from the start.
 
 ### Added
@@ -44,9 +44,9 @@ from the start.
   `orbpay1:` payment requests.
 - **Payment proofs**: `orbproof1:` proofs a backend verifies (`verifyPqPaymentProof`),
   and `orbinum-verify.wasm`, the same check as a WASI module.
-- **`@orbinum/sdk/provider`**: what a dapp needs to talk to Orbinum Wallet
+- **`@orbinum/ts-sdk/provider`**: what a dapp needs to talk to Orbinum Wallet
   (`window.orbinum`, an EIP-1193 provider), with no peer at runtime.
-- **`@orbinum/sdk/browser`**: connecting a Substrate browser extension.
+- **`@orbinum/ts-sdk/browser`**: connecting a Substrate browser extension.
 - **The custody boundary**: building, proving, grinding and submitting a spend, its memo
   digests, locally built Merkle paths and post-quantum transaction signatures need the
   wallet root and are `@orbinum/wallet-sdk`'s. This package keeps what anyone may compute

@@ -1,4 +1,4 @@
-# @orbinum/sdk
+# @orbinum/ts-sdk
 
 The public TypeScript SDK for Orbinum. It covers:
 - chain access, Substrate and EVM over one connection;
@@ -21,9 +21,9 @@ Status: testnet. Version 0.1.0, for runtime spec 27 or later.
 
 | Import                  | What it is                                                |
 | ----------------------- | --------------------------------------------------------- |
-| `@orbinum/sdk`          | Chain access, encoding, PQ notes, payment proofs          |
-| `@orbinum/sdk/browser`  | Connecting a Substrate browser extension (`injectedWeb3`) |
-| `@orbinum/sdk/provider` | Connecting a dapp to Orbinum Wallet — no peer at runtime  |
+| `@orbinum/ts-sdk`          | Chain access, encoding, PQ notes, payment proofs          |
+| `@orbinum/ts-sdk/browser`  | Connecting a Substrate browser extension (`injectedWeb3`) |
+| `@orbinum/ts-sdk/provider` | Connecting a dapp to Orbinum Wallet — no peer at runtime  |
 
 ## Documentation
 
@@ -58,11 +58,11 @@ Status: testnet. Version 0.1.0, for runtime spec 27 or later.
 ## Quick start
 
 ```bash
-npm install @orbinum/sdk polkadot-api @polkadot/util-crypto
+npm install @orbinum/ts-sdk polkadot-api @polkadot/util-crypto
 ```
 
 ```ts
-import { OrbinumClient } from '@orbinum/sdk';
+import { OrbinumClient } from '@orbinum/ts-sdk';
 
 const client = await OrbinumClient.connect({ substrateWs: 'ws://localhost:9944' });
 const stats = await client.privacy.getPoolStats();
