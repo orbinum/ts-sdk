@@ -5,6 +5,16 @@ All notable changes to `@orbinum/ts-sdk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-17
+
+### Added
+
+- **`decodeAbiString(hex, maxBytes?)`**: the bound on the string's length is a parameter,
+  `MAX_BYTES` (1024, a token's name or symbol) by default, so a caller that reads a longer
+  string, such as a token URI that is a `data:` URI, passes its own instead of losing it.
+  A bound that is not a positive integer throws `RangeError`. Calls without it behave as in
+  0.1.0.
+
 ## [0.1.0] - 2026-12-16
 
 The first release of `@orbinum/ts-sdk`, the public TypeScript SDK for Orbinum, post-quantum
