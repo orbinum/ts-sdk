@@ -202,4 +202,21 @@ describe('ABI words', () => {
         ).toBe('');
         expect(decodeAbiString('0x' + 'zz'.repeat(64))).toBe('');
     });
+
+    it("decodeAbiString reads past 1024 bytes only under a caller's bound", () => {
+        const uri = `data:application/json,{"a":"${'b'.repeat(3000)}"}`;
+        const bytes = Buffer.byteLength(uri);
+        const encoded =
+            '0x' +
+            pad('0x20') +
+            pad('0x' + bytes.toString(16)) +
+            Buffer.from(uri)
+                .toString('hex')
+                .padEnd(Math.ceil(bytes / 32) * 64, '0');
+        expect(decodeAbiString(encoded)).toBe('');
+        expect(decodeAbiString(encoded, 4096)).toBe(uri);
+        expect(decodeAbiString(encoded, bytes - 1)).toBe('');
+        expect(() => decodeAbiString(encoded, 0)).toThrow(RangeError);
+        expect(() => decodeAbiString(encoded, 1.5)).toThrow(RangeError);
+    });
 });
