@@ -6,7 +6,7 @@ import {
 } from '../../src/protocol';
 
 /**
- * Well-formed D6 memos for tests that only need the chain to accept one: the format byte
+ * Well-formed memos for tests that only need the chain to accept one: the format byte
  * at its length, the body `fill` repeated. Nothing here opens them.
  */
 export function taggedMemo(fill = 0x3e): Uint8Array {

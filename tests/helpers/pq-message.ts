@@ -2,9 +2,9 @@ import { shake256 } from '@noble/hashes/sha3.js';
 import { fromHex } from '../../src/foundation';
 
 /**
- * A payer's side of a D6 channel, for building fixtures: `kdf` and message `n` of a
+ * A payer's side of a channel, for building fixtures: `kdf` and message `n` of a
  * channel as `orbinum-memo` derives them. The SDK verifies with the message key a proof
- * carries and never derives one; the wallet does (`@orbinum/wallet-sdk`).
+ * carries and never derives one; the wallet does.
  */
 const kdf = (label: string, ...parts: Uint8Array[]): Uint8Array => {
     const l = new TextEncoder().encode(label);

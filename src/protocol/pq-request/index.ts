@@ -1,5 +1,5 @@
 /**
- * Payment requests (D10): the `orbpay1:` text a payee shares, carrying its `orbpq1` address and
+ * Payment requests: the `orbpay1:` text a payee shares, carrying its `orbpq1` address and
  * the bundle a payer encapsulates to, checked against each other when read.
  */
 export { decodePqPaymentRequest } from './decode-pq-payment-request';

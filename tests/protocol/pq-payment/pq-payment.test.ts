@@ -98,7 +98,7 @@ describe('orbpq1 addresses', () => {
     });
 });
 
-describe('D6 memos, opened in TypeScript', () => {
+describe('memos, opened in TypeScript', () => {
     it("derives the Rust channel's tags and opens its self memo", () => {
         memos.self_tags.forEach((tag, n) =>
             expect(hex(pqMessage(memos.self_channel, n).tag)).toBe(tag)

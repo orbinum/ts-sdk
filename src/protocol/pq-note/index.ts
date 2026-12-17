@@ -2,7 +2,7 @@
  * Post-quantum notes, hash-owned: every value is a canonical digest, `0x` and 48 bytes,
  * and every hash is Poseidon1 KoalaBear compression. These are byte for byte
  * `orbinum-primitives`' functions, pinned by its vectors. The owner and the nullifier
- * take the spending key, so only the wallet computes them (`@orbinum/wallet-sdk`).
+ * take the spending key, so only the wallet computes them.
  *
  * ```
  * owner  = C(tag(OWNER), sk)

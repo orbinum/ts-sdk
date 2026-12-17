@@ -19,8 +19,8 @@ import type { ClaimFeesParams, ShieldParams } from './types';
  * The shielded pool bound to one client: a facade over the calls and the reads.
  * Transactions are built through polkadot-api's UnsafeApi (metadata-driven), so the node
  * must be reachable on first use. Spends (`private_transfer`, `unshield`,
- * `bound_spend`) are not here: building one needs the wallet's keys and proof, so a wallet
- * submits them (`@orbinum/wallet-sdk`); the chain takes them only unsigned.
+ * `bound_spend`) are not here: building one needs the wallet's keys and proof, so Orbinum
+ * Wallet submits them; the chain takes them only unsigned.
  */
 export class ShieldedPoolModule {
     constructor(private readonly substrate: SubstrateClient) {}

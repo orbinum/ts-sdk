@@ -1,5 +1,5 @@
 /**
- * The `orbpq1` address (D10, `orbinum-keys::address`): bech32m with prefix `orbpq`, over
+ * The `orbpq1` address (`orbinum-keys::address`): bech32m with prefix `orbpq`, over
  * `version ‖ SHA3-256(len(label) ‖ label ‖ bundle)`; the bundle is `version ‖ owner (48)
  * ‖ X-Wing key (1216)`, 1265 bytes.
  */

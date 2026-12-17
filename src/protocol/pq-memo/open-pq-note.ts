@@ -16,7 +16,7 @@ const HS_OUT_CT = HS_NOTE_CT - OUT_CT;
 const ZERO_NONCE = new Uint8Array(12);
 
 /**
- * The note a D6 memo seals, opened with its message key: a `TAGGED` memo's AEAD binds
+ * The note a memo seals, opened with its message key: a `TAGGED` memo's AEAD binds
  * its format byte and tag, a `HANDSHAKE`'s binds its header (format byte, X-Wing
  * ciphertext, outgoing tag), so a memo with any byte the recipient reads changed is
  * refused. The sender's recovery block, which binds the header and the sealed note in

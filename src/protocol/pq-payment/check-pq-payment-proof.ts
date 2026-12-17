@@ -14,9 +14,8 @@ import type { PqPaymentCheck } from './pq-payment-check';
  *
  * A valid proof does not show the payee's scan will find the note: the payer picks the
  * message key and the memo's tag, and nothing ties them to the payee's channel. A payee
- * that accepts a proof imports the note from it (`@orbinum/wallet-sdk`'s
- * `PqSession.importPaymentProof`) instead of waiting for its scan; the proof carries
- * everything the note needs.
+ * that accepts a proof imports the note from it in Orbinum Wallet (Settings → Check a
+ * payment) instead of waiting for its scan; the proof carries everything the note needs.
  */
 export function checkPqPaymentProof(
     proof: string,

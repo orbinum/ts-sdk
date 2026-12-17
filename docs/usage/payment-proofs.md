@@ -23,8 +23,8 @@ The key must open the memo, and the note it describes, owned by you, must hash t
 proof's commitment: a key for another payee or another note is refused.
 
 A valid proof does not mean your wallet's scan will find the note: the payer picks the
-memo's key and tag. Import the note from the proof you accept (`@orbinum/wallet-sdk`'s
-`PqSession.importPaymentProof`) instead of waiting for the scan; the proof carries
+memo's key and tag. Import the note from the proof you accept in Orbinum Wallet
+(Settings → Check a payment) instead of waiting for the scan; the proof carries
 everything the note needs.
 
 `ok: false` carries a `reason`:
@@ -78,8 +78,8 @@ The released module is the exact build CI tested, attested:
 - **Wait for finality.** The default; `finality: 'best'` trades it for speed.
 - **Import the note from the proof you accept.** A valid proof does not show your wallet's
   scan will find the note: the payer picks the memo's key and tag. Import it from the
-  proof (`@orbinum/wallet-sdk`'s `PqSession.importPaymentProof`); the proof carries all
-  the note needs, so the funds are yours either way.
+  proof in Orbinum Wallet (Settings → Check a payment); the proof carries all the note
+  needs, so the funds are yours either way.
 - **A proof is a bearer token.** Whoever holds it can present it, and it reveals that
   payment's amount and asset (nothing about the payer's other notes, nor the rest of your
   channel with the payer: the key opens one memo). Accept it only inside the session that

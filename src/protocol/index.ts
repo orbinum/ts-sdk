@@ -1,5 +1,5 @@
 /**
- * The public parts of the shielded-pool protocol, pure and offline: the D6 memo wire
+ * The public parts of the shielded-pool protocol, pure and offline: the memo wire
  * formats, PQ notes, addresses and payment proofs, forest geometry, the tree's hash and
  * path check, bound actions and the chain lookups payment verification reads. Key
  * derivation, sealing, proving, spend digests and locally built Merkle paths are the

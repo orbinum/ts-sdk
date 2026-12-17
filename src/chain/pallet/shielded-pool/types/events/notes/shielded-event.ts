@@ -1,4 +1,4 @@
-/** `Shielded { depositor, amount, commitment, encrypted_memo, leaf_index }`, from `shield()`: a deposit, its D6 memo and its leaf. */
+/** `Shielded { depositor, amount, commitment, encrypted_memo, leaf_index }`, from `shield()`: a deposit, its memo and its leaf. */
 export type ShieldedEvent = {
     depositor: string;
     amount: bigint;

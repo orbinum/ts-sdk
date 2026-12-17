@@ -3,11 +3,10 @@
 `@orbinum/ts-sdk/provider` is what a dapp needs to talk to the wallet, and nothing else: it
 loads no peer, so a dapp that only talks to the wallet does not need `polkadot-api`.
 
-The wallet gives every account two public faces with **separate balances**:
+The wallet gives every account two names for **one account and one balance**:
 
-- the **substrate** account (SS58), which pays public ORB transfers;
-- the **EVM** account (`0x…`), which calls contracts. The chain lets only an EVM key call
-  contracts.
+- the **substrate** address (SS58), which is the EVM address followed by 12 zero bytes;
+- the **EVM** address (`0x…`), which calls contracts.
 
 Every payment and every signature is approved by the user in the wallet.
 
@@ -37,7 +36,7 @@ const { paymentProof } = await orbinum.request({
     params: { to: 'orbpq1…', bundle, value: String(10n ** 18n) }, // bundle: the payee's key bundle
 });
 
-// Contract calls paid from the shielded balance, through the shared executor.
+// Contract calls paid from the shielded balance, each run from its own keyless call account.
 // What comes back returns to the wallet as a private note.
 const receipt = await orbinum.request({
     method: 'orbinum_privateCall',
@@ -53,7 +52,7 @@ const receipt = await orbinum.request({
 | `orbinum_accounts`, `orbinum_chain`, `orbinum_permissions` | reads what this site may see | no |
 | `orbinum_requestPermissions` | `{ privacy: true }`: shares the `orbpq1` address (in the accounts, and `orbinum_privacyAddress`) | once per site |
 | `orbinum_transfer` | public ORB transfer from the substrate account | every time |
-| `orbinum_privateTransfer` | private payment to an `orbpq1` address and the key bundle its owner shared (`{to, bundle, value}`); resolves with an `orbproof1:` proof. Any site may ask, connected or not; the user chooses what the recipient learns of the sender | every time |
+| `orbinum_privateTransfer` | private payment to an `orbpq1` address and the key bundle its owner shared (`{to, bundle, value}`); resolves with an `orbproof1:` proof. Any site may ask, connected or not; the recipient learns nothing of who paid | every time |
 | `orbinum_privateCall` | EVM calls paid privately (1–8 steps). The fee is paid even if a step fails, so the wallet simulates first | every time |
 | `orbinum_signMessage` | the account signs `<Bytes>message</Bytes>` with its own key — EIP-191 for an Orbinum Wallet account (`scheme: 'eip191'`) | every time |
 
@@ -88,8 +87,9 @@ the error is a class or the plain `{ code, message }` that crossed the page.
 | Code | `PROVIDER_ERROR_CODES` | Meaning |
 | --- | --- | --- |
 | 4001 | `userRejected` | the user declined |
-| 4100 | `unauthorized` | the site is not connected, or lacks the permission |
+| 4100 | `unauthorized` | the address is not the connected account, or the request lacks the permission |
 | 4200 | `unsupportedMethod` | the wallet does not answer that method |
 | 4900 / 4901 | `disconnected` / `chainDisconnected` | the wallet cannot reach the chain |
 | 4902 | `unrecognizedChain` | `wallet_switchEthereumChain` to a chain it does not offer |
+| -32603 | `internal` | the request failed in the wallet; with `data.txHash`, a payment whose outcome is unknown: do not retry |
 | -32602 | `invalidParams` | malformed params (the guards, e.g. `isOrbinumTransferParams`, check them before sending) |

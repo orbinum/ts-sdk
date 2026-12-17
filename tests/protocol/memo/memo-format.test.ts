@@ -14,7 +14,7 @@ import { MemoFormat } from '../../../src/protocol/memo/envelope';
 import { handshakeMemo, taggedMemo } from '../../helpers/memo';
 
 /**
- * The D6 memo formats, as the pallet reads them (`types/memo.rs`, `orbinum-memo`
+ * The memo formats, as the pallet reads them (`types/memo.rs`, `orbinum-memo`
  * `layout`): a format byte first, and a length the format fixes. Anything else,
  * the BN254 pool's 180-byte memo included, is no memo the chain stores.
  */

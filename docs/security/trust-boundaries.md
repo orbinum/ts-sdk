@@ -10,7 +10,7 @@ the wallet's own trust boundary.
 
 It is deliberately incomplete: it cannot build or spend a note, because doing so needs the
 wallet root. (It opens one memo only to verify a payment, with the one-time key a payer's
-proof carries.) Those operations live in the Orbinum wallet (`@orbinum/wallet-sdk`), not
+proof carries.) Those operations live in Orbinum Wallet, not
 here:
 
 - key derivation and the vault;

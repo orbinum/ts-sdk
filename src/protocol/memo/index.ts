@@ -1,5 +1,5 @@
 /**
- * The public memo surface (D6): the two wire formats and their sizes, the `memo_hash`
+ * The public memo surface: the two wire formats and their sizes, the `memo_hash`
  * each kind of spend's proof binds. Sealing and opening memos derive keys from the wallet root
  * and live in the wallet (through `@orbinum/crypto`).
  */

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { EventRecord } from '../../../../src/chain/substrate/types/index';
 import { insertedLeaves, mintedLeaves } from '../../../../src/chain/pallet/shielded-pool/leaves';
 
-/** Moved from wallet-sdk: the leaves a block's shielded-pool events insert. */
+/** The leaves a block's shielded-pool events insert. */
 const C = (n: number) => '0x' + n.toString(16).padStart(96, '0');
 
 const ev = (section: string, method: string, data: Record<string, unknown>): EventRecord =>

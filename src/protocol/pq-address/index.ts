@@ -1,5 +1,5 @@
 /**
- * `orbpq1` addresses (D10): decoding one, hashing a bundle, and checking that a bundle
+ * `orbpq1` addresses: decoding one, hashing a bundle, and checking that a bundle
  * is the one an address commits to, which yields the payee's owner.
  */
 export { checkPqRecipient } from './check-pq-recipient';

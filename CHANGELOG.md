@@ -38,7 +38,7 @@ from the start.
   EVM account, reached through signed extrinsics (`evmCall`, `evmCreate`). The key and its
   signatures stay in the wallet.
 - **The post-quantum shielded pool**: 48-byte Poseidon digests, hash-owned notes, transfers
-  of 2, 4 or 8 notes, the D6 memo formats, private calls from keyless accounts.
+  of 2, 4 or 8 notes, the memo formats, private calls from keyless accounts.
 - **Statement versions**: every spend carries `statement_version`, decoded by
   `mapExtrinsicArgs`: the STARK statement version (AIR revision) its proof was built for,
   1 on spec 27. Rejection code 10 is `UnsupportedStatementVersion`.
@@ -59,7 +59,7 @@ from the start.
 - **`@orbinum/ts-sdk/browser`**: connecting a Substrate browser extension.
 - **The custody boundary**: building, proving, grinding and submitting a spend, its memo
   digests, locally built Merkle paths and post-quantum transaction signatures need the
-  wallet root and are `@orbinum/wallet-sdk`'s. This package keeps what anyone may compute
+  wallet root and belong to the wallet. This package keeps what anyone may compute
   or check: shielding, reads, addresses, payment proofs and `verifyPath`.
 
 ### Security
