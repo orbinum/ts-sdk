@@ -3,7 +3,7 @@
     "version": "0.2.0",
     "description": "Official TypeScript SDK for Orbinum — chain access, encoding, post-quantum addresses and payment-proof checks. Custody-free.",
     "author": "Orbinum Technologies",
-    "license": "MIT",
+    "license": "Apache-2.0",
     "main": "dist/index.js",
     "module": "dist/index.mjs",
     "types": "dist/index.d.ts",
