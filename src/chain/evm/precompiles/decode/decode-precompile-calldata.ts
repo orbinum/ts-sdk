@@ -4,14 +4,6 @@ import { KNOWN_PRECOMPILES } from '../addresses';
 import type { DecodedPrecompile } from './decoded-precompile';
 import type { PrecompileMethod } from './precompile-method';
 
-const methodOf = (fnSig: string): PrecompileMethod | null => {
-    if (fnSig.startsWith('transfer(')) return 'transfer';
-    if (fnSig.startsWith('transferKeepAlive(')) return 'transferKeepAlive';
-    return null;
-};
-
-const hasFullHead = (data: Uint8Array, slots: number): boolean => data.length >= slots * 32;
-
 /**
  * The calldata `input` (`0x` hex) of a call to the known precompile at `address`,
  * decoded, or null for an unknown one. A Balances transfer's head is the recipient
@@ -20,6 +12,14 @@ const hasFullHead = (data: Uint8Array, slots: number): boolean => data.length >=
  * input comes from the chain, where a truncated or hand-crafted call is ordinary. An
  * absent field is honest; a fabricated one is not.
  */
+const methodOf = (fnSig: string): PrecompileMethod | null => {
+    if (fnSig.startsWith('transfer(')) return 'transfer';
+    if (fnSig.startsWith('transferKeepAlive(')) return 'transferKeepAlive';
+    return null;
+};
+
+const hasFullHead = (data: Uint8Array, slots: number): boolean => data.length >= slots * 32;
+
 export function decodePrecompileCalldata(address: string, input: string): DecodedPrecompile | null {
     const info = KNOWN_PRECOMPILES[address.toLowerCase()];
     if (!info || !input || input.length < 10) return null;

@@ -8,6 +8,18 @@ import { commissionDetails } from './commission-details';
 import { memberLine } from './member-line';
 import { poolLine } from './pool-line';
 
+/**
+ * The nomination pool calls a text signature may authorise: the member calls (join,
+ * bond more, claim, leave) and the operator calls that bond, nominate, set the pool's
+ * state or manage its commission (`commissionDetails`), the root's role changes (each
+ * of root, nominator and bouncer a `ConfigOp`: `keep`, `remove` or the account) and
+ * metadata in the runtime's profile rule (`decodePoolProfile`: the name and link shown
+ * as written, the runtime taking only ASCII letters and digits for a name and a plain
+ * `https` link). A bond adds an amount from the free balance or `rewards`; `unbond`
+ * shows points, not ORB (a pool's points track its balance 1:1 until a slash);
+ * `create_with_pool_id` takes a dissolved pool's id again. Pool ids are `u32`; amounts
+ * after an account are compact, as staking's.
+ */
 const { ACCOUNT_ID, U32, U128 } = SCALE_SIZE;
 
 const POOL_STATES = ['open', 'blocked', 'destroying'];
@@ -47,18 +59,6 @@ const roleLines = (bytes: Uint8Array): Line[] | null => {
     return at === bytes.length ? lines : null;
 };
 
-/**
- * The nomination pool calls a text signature may authorise: the member calls (join,
- * bond more, claim, leave) and the operator calls that bond, nominate, set the pool's
- * state or manage its commission (`commissionDetails`), the root's role changes (each
- * of root, nominator and bouncer a `ConfigOp`: `keep`, `remove` or the account) and
- * metadata in the runtime's profile rule (`decodePoolProfile`: the name and link shown
- * as written, the runtime taking only ASCII letters and digits for a name and a plain
- * `https` link). A bond adds an amount from the free balance or `rewards`; `unbond`
- * shows points, not ORB (a pool's points track its balance 1:1 until a slash);
- * `create_with_pool_id` takes a dissolved pool's id again. Pool ids are `u32`; amounts
- * after an account are compact, as staking's.
- */
 export function poolsDetails(args: Uint8Array, fn: string): Line[] | null {
     switch (fn) {
         case 'join': {

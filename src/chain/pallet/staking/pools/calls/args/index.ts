@@ -1,3 +1,7 @@
+/**
+ * The call arguments of nomination pools' extrinsics: commission, members, pools, and
+ * roles.
+ */
 export {
     claimCommissionCallArgs,
     setCommissionCallArgs,

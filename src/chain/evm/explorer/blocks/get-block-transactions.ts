@@ -3,7 +3,12 @@ import { fetchBlock, parseTx } from '../node';
 import type { RawEvmReceipt, RawEvmTx } from '../node';
 import type { EvmTransaction } from '../types';
 
-/** Every transaction in a block, with its receipt; empty when the block is not found. */
+/**
+ * Every transaction in a block, with its receipt; empty when the block is not found.
+ *
+ * SAFETY: the block is fetched with full transactions (`fetchBlock(…, true)`), so
+ * `eth_getBlockByNumber` gives each entry as a transaction object rather than a hash.
+ */
 export async function getBlockTransactions(
     evm: Pick<EvmClient, 'request' | 'batchRequest'>,
     hashOrNumber: string | number

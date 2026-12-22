@@ -22,8 +22,9 @@ export async function setCommission(
     options?: SubmitOptions
 ): Promise<TxResult> {
     const args = setCommissionCallArgs(id, next);
-    const payee = args.new_commission?.[1] as string | undefined;
-    const checked = next && payee !== undefined ? { commission: next.commission, payee } : null;
+    const payee = args.new_commission?.[1];
+    const checked =
+        next && typeof payee === 'string' ? { commission: next.commission, payee } : null;
     await checkPoolCall(substrate, 'setCommission', id, signer, (ctx, who) =>
         setCommissionRefusal(ctx, who, checked)
     );

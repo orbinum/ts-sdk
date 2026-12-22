@@ -5,8 +5,6 @@ import { refuseTransactionText } from '../message';
 import { ecdsaTextSignPayload } from './ecdsa-text-sign-payload';
 import type { PersonalSign } from './personal-sign';
 
-type EcdsaTextSigner = ReturnType<typeof getTxCreatorFromPjs>;
-
 /**
  * The `SubstrateSigner` of an EVM account, for the Substrate account its address maps
  * to; polkadot-api's pjs creator does the rest (nonce, mortality, fee estimation). Its
@@ -15,7 +13,14 @@ type EcdsaTextSigner = ReturnType<typeof getTxCreatorFromPjs>;
  * transaction itself. Every submit through `OrbinumClient` holds it to the client's
  * chain; a signer handed to anything else must be given `expectedGenesis`, which refuses,
  * unsigned, a transaction a node built for another chain.
+ *
+ * SAFETY: `creator` forwards every call to a pjs creator built for the same address and
+ * signature type, and gets that creator's own `publicKey` and `signBytes`; only the
+ * optional `asset` option, which this chain's `ChargeAssetTxPayment` never takes, keeps the
+ * compiler from seeing the two as one type.
  */
+type EcdsaTextSigner = ReturnType<typeof getTxCreatorFromPjs>;
+
 export function getEcdsaTextSigner(
     evmAddress: string,
     sign: PersonalSign,

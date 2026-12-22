@@ -16,13 +16,15 @@ import type { GetRequest, PostRequest } from '../../../../src/chain/pallet/ismp'
  *
  * If an upstream bump changes the wire format, these fail loudly here instead of producing
  * commitments that no relayer can match.
+ *
+ * `POST`'s `from` and `to` are the ASCII of `orb/msgs` and `demo/mod`.
  */
 const POST: PostRequest = {
     source: 'SUBSTRATE-orbi',
     dest: 'KUSAMA-4009',
     nonce: 4n,
-    from: '0x6f72622f6d736773', // "orb/msgs"
-    to: '0x64656d6f2f6d6f64', // "demo/mod"
+    from: '0x6f72622f6d736773',
+    to: '0x64656d6f2f6d6f64',
     timeoutTimestamp: 0n,
     body: '0x01020304',
 };

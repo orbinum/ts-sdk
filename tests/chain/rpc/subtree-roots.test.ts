@@ -7,8 +7,12 @@ import {
 import { wordsDigest } from '../../../src/foundation';
 import type { RawRpcV2SubtreeRoots } from '../../../src/chain/rpc/types/raw';
 
-/** Tests for parseSubtreeRoots. */
-/** A digest whose first little-endian word is the KoalaBear prime: never canonical. */
+/**
+ * Tests for parseSubtreeRoots.
+ *
+ * `WORD_AT_P`: a digest whose first little-endian word is the KoalaBear prime, never
+ * canonical.
+ */
 const WORD_AT_P = '0x' + '0100007f' + '00'.repeat(44);
 const hex = (v: bigint) => wordsDigest([Number(v), ...new Array(11).fill(0)]);
 const good = (): RawRpcV2SubtreeRoots => ({

@@ -1,7 +1,5 @@
 import { assertU128, assertU32 } from '../../../../protocol/bound/fields/ints';
-import type { FeeParameters } from '../types/fee-parameters';
-
-const PARTS = 1_000_000n;
+import type { FeeParameters } from '../types';
 
 /**
  * What `amount` of the native asset crossing the pool's boundary pays, as the runtime
@@ -10,6 +8,8 @@ const PARTS = 1_000_000n;
  * pays none. A shield pays it on top of its amount; an unshield's recipient, a private
  * call and a validator collecting its fees from the pool receive the amount less it.
  */
+const PARTS = 1_000_000n;
+
 export function boundaryFeeOf(params: FeeParameters, amount: bigint, assetId = 0): bigint {
     assertU128(amount, 'boundaryFeeOf.amount');
     assertU32(assetId, 'boundaryFeeOf.assetId');

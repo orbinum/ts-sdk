@@ -1,6 +1,9 @@
 /**
  * A polkadot-api `dispatchError` as text: `Module(Pallet.Error)` for a pallet error,
  * the error name being what a wallet classifies on, else the variant and its JSON.
+ *
+ * SAFETY: a `Module` error's value is read only through optional chaining, so a value of
+ * any other shape reads as undefined and the error falls through to its JSON form.
  */
 export function formatDispatchError(err: { type: string; value: unknown }): string {
     if (err.type === 'Module') {

@@ -1,0 +1,5 @@
+{
+    "packages": ["."],
+    "layers": { ".": { "foundation": 1, "protocol": 2, "chain": 3, "provider": 4 } },
+    "testFolders": ["helpers", "fixtures", "types", "wasm"]
+}

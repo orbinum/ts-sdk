@@ -2,13 +2,13 @@ import { toHex } from '../../../foundation';
 import type { PrivateCallStep } from '../../../protocol';
 import type { RpcRequester } from '../../rpc';
 
-const quantity = (n: bigint) => '0x' + n.toString(16);
-
 /**
  * `step` as an `eth_call` from `account` holding `balance` (a state override: the
  * account holds what the spend pays it on top of its own), at the latest block, with
  * `gas` if given.
  */
+const quantity = (n: bigint) => '0x' + n.toString(16);
+
 export function callFromAccount(
     evm: RpcRequester,
     account: string,

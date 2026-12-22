@@ -18,15 +18,14 @@ export async function getNullifierStatus(
     const raw = await withBusyRetry(() =>
         node.request<unknown>('privacy_getNullifierStatus', [nullifier])
     );
-    const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-    if (typeof r['is_spent'] !== 'boolean') {
+    const r: object = raw && typeof raw === 'object' ? raw : {};
+    const isSpent: unknown = Reflect.get(r, 'is_spent');
+    if (typeof isSpent !== 'boolean') {
         throw new Error('nullifier status: the node returned no boolean is_spent');
     }
-    if (
-        typeof r['nullifier'] !== 'string' ||
-        r['nullifier'].toLowerCase() !== nullifier.toLowerCase()
-    ) {
+    const echoed: unknown = Reflect.get(r, 'nullifier');
+    if (typeof echoed !== 'string' || echoed.toLowerCase() !== nullifier.toLowerCase()) {
         throw new Error('nullifier status: the node answered for another nullifier');
     }
-    return { nullifier: nullifier.toLowerCase(), isSpent: r['is_spent'] };
+    return { nullifier: nullifier.toLowerCase(), isSpent };
 }

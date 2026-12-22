@@ -2,11 +2,10 @@ import { Binary, type PolkadotClient, type TxFinalizedPayload } from 'polkadot-a
 import type { SignerTxCreator as SubstrateSigner } from 'polkadot-api/tx-creator';
 import { isHexOfLength } from '../../../foundation';
 import type { TxResult } from '../../client/types';
-import { signAndSubmitTx } from '../../tx/submit/sign-and-submit-tx';
+import { genesisGuarded, signAndSubmitTx } from '../../tx/submit';
 import type { SubmitOptions } from '../../tx/options';
 import type { UnsafeTx } from '../../tx/unsafe';
 import { assertNotSignedSpend } from '../../pallet/shielded-pool/calls/unsigned-only';
-import { genesisGuarded } from '../../tx/submit/genesis-guarded';
 import { jsonRpcBatch, wsUrlToHttp } from '../../rpc/http';
 import type { JsonRpcCall } from '../../rpc/http';
 import { RuntimeDecoders } from '../decoders';

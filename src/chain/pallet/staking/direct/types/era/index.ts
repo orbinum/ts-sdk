@@ -1,3 +1,7 @@
+/**
+ * The types of an era and of staking configuration: admission, backers, exposure,
+ * pending payouts, and auto payout status.
+ */
 export type { Admission } from './admission';
 export type { AutoPayoutStatus } from './auto-payout-status';
 export type { Backer } from './backer';

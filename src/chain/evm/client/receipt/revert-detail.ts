@@ -11,13 +11,13 @@ export async function revertDetail(
     txHash: string,
     receipt: Record<string, unknown>
 ): Promise<string> {
-    const nodeReason = receipt['revertReason'] as string | undefined;
+    const nodeReason = receipt['revertReason'];
     if (nodeReason) return ` | revertReason: ${nodeReason}`;
     try {
-        const blockParam = (receipt['blockNumber'] as string | undefined) ?? 'latest';
+        const blockParam = receipt['blockNumber'] ?? 'latest';
         const rawTx = await evm.getTransactionByHash(txHash).catch(() => null);
         if (!rawTx) return '';
-        const calldata = (rawTx['input'] ?? rawTx['data']) as string | undefined;
+        const calldata = rawTx['input'] ?? rawTx['data'];
         if (!calldata) return '';
         const revertData = await evm
             .request<string>('eth_call', [

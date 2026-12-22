@@ -7,6 +7,14 @@ import { getPageWindow } from '../page';
  * The check reads inside a guard, so a getter another script planted cannot throw out
  * of here. The live object is returned: a script on the page can still redefine it, as
  * it can anything on the page.
+ *
+ * SAFETY: `candidate` is a non-null object by then, and destructuring it as a
+ * `Partial<OrbinumProvider>` only types two properties that may be missing; the reads
+ * sit inside the `try`.
+ *
+ * SAFETY: the object returned as `OrbinumProvider` has `isOrbinum === true` and a
+ * `request` function, the marker and the entry point Orbinum Wallet installs together;
+ * the rest of the interface is the wallet's to provide.
  */
 export function getOrbinumProvider(): OrbinumProvider | null {
     try {

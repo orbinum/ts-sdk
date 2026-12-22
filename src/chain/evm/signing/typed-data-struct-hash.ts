@@ -5,6 +5,14 @@ import { baseTypeOf } from './base-type-of';
 import type { TypedDataField } from './typed-data';
 import { typedDataTypeHash } from './typed-data-type-hash';
 
+/**
+ * EIP-712 `hashStruct(type, value)` = `keccak256(typeHash ‖ encodeData(value))`, every
+ * member encoded to one 32-byte word; a negative integer in two's complement over the
+ * whole word, as the ABI encodes it. A member `type` does not declare throws, rather
+ * than being left out of the hash: a wallet would show the person a field the
+ * signature does not cover. So does a value nested past 16 levels or holding over
+ * 4096 members in all. `where` names the value in errors.
+ */
 type Types = Record<string, TypedDataField[]>;
 
 const MAX_DEPTH = 16;
@@ -57,7 +65,8 @@ const encodeValue = (
     if (++budget.members > MAX_MEMBERS) throw new Error(`${where}: over ${MAX_MEMBERS} members`);
     const array = /^(.*)\[(\d*)\]$/.exec(type);
     if (array) {
-        const [, element, length] = array as unknown as [string, string, string];
+        const element = array[1] ?? '';
+        const length = array[2] ?? '';
         if (!Array.isArray(value)) throw new Error(`${where}: expected an array for ${type}`);
         if (budget.members + value.length > MAX_MEMBERS) {
             throw new Error(`${where}: over ${MAX_MEMBERS} members`);
@@ -139,14 +148,6 @@ const structHash = (
     return keccak_256(concatBytes(typeHash, ...words));
 };
 
-/**
- * EIP-712 `hashStruct(type, value)` = `keccak256(typeHash ‖ encodeData(value))`, every
- * member encoded to one 32-byte word; a negative integer in two's complement over the
- * whole word, as the ABI encodes it. A member `type` does not declare throws, rather
- * than being left out of the hash: a wallet would show the person a field the
- * signature does not cover. So does a value nested past 16 levels or holding over
- * 4096 members in all. `where` names the value in errors.
- */
 export function typedDataStructHash(
     type: string,
     value: unknown,

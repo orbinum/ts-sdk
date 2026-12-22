@@ -1,5 +1,11 @@
 import type { BatchOptions } from './batch-options';
 
+/**
+ * POSTs a JSON payload, retrying on 429/503 with exponential backoff and honoring
+ * `Retry-After` up to `maxBackoffMs`: the server picks the delay, so an uncapped one
+ * lets it stall the client for as long as it likes. Returns the first non-retryable
+ * response, ok or not; HTTP-status handling stays with the caller.
+ */
 const DEFAULT_MAX_RETRIES = 5;
 const DEFAULT_BASE_BACKOFF_MS = 250;
 const DEFAULT_MAX_BACKOFF_MS = 4000;
@@ -7,12 +13,6 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * POSTs a JSON payload, retrying on 429/503 with exponential backoff and honoring
- * `Retry-After` up to `maxBackoffMs`: the server picks the delay, so an uncapped one
- * lets it stall the client for as long as it likes. Returns the first non-retryable
- * response, ok or not; HTTP-status handling stays with the caller.
- */
 export async function postJsonWithRetry(
     httpUrl: string,
     payload: string,

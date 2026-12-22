@@ -1,16 +1,16 @@
 import { assertU32 } from '../../../../protocol/bound/fields/ints';
 import type { SubstrateClient } from '../../../substrate/client';
-import { TRANSFER_SHAPES } from '../constants/transfer-shapes';
+import { TRANSFER_SHAPES } from '../constants';
 import { assertMemoLen, feeQuoteFromNode } from './fees';
 import { shieldedPoolReads } from './shielded-pool-reads';
-
-const MAX_OUTPUTS = Math.max(...TRANSFER_SHAPES);
 
 /**
  * The least fee a transfer of `asset` must carry now, its outputs' memos `memoLens` bytes
  * long (one per note of its shape), or null for one the pool would refuse. The chain's fee
  * multiplier can move before it is included: add a margin, which tips the author.
  */
+const MAX_OUTPUTS = Math.max(...TRANSFER_SHAPES);
+
 export async function readTransferFee(
     substrate: SubstrateClient,
     asset: number,

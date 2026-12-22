@@ -14,7 +14,7 @@ export async function readTimestamp(
             store.keys.enc(),
             blockHash,
         ]);
-        return raw ? Number(store.value.dec(fromHex(raw as `0x${string}`))) : null;
+        return raw ? Number(store.value.dec(fromHex(raw))) : null;
     } catch {
         return null;
     }

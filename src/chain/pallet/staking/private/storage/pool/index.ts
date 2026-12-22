@@ -1,3 +1,7 @@
+/**
+ * Private staking reads of its pools: one, all, the one of an asset, the active era, the
+ * entry queue, entry limits, sweeping, and the slash hold.
+ */
 export { readActiveEra } from './read-active-era';
 export { readEntryQueueFull } from './read-entry-queue-full';
 export { readMaxEntryWait } from './read-max-entry-wait';

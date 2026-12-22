@@ -7,7 +7,7 @@
 export function dispatchErrorPath(value: unknown): string | null {
     let cur: unknown =
         value && typeof value === 'object' && 'dispatch_error' in value
-            ? (value as { dispatch_error: unknown }).dispatch_error
+            ? value.dispatch_error
             : value;
     const path: string[] = [];
     while (cur != null) {
@@ -15,10 +15,11 @@ export function dispatchErrorPath(value: unknown): string | null {
             path.push(cur);
             break;
         }
-        const type = typeof cur === 'object' ? (cur as { type?: unknown }).type : undefined;
+        if (typeof cur !== 'object') break;
+        const type: unknown = Reflect.get(cur, 'type');
         if (typeof type !== 'string') break;
         path.push(type);
-        cur = (cur as { value?: unknown }).value;
+        cur = Reflect.get(cur, 'value');
     }
     if (path[0] === 'Module' && path.length > 1) path.shift();
     return path.length ? path.join('.') : null;

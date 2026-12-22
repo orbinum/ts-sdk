@@ -19,7 +19,8 @@ export async function queryBlockEvents(
         const { keys, value } = builder.buildStorage('System', 'Events');
         const raw = await node.request<string | null>('state_getStorage', [keys.enc(), blockHash]);
         if (!raw) return null;
-        return toEventRecords(value.dec(fromHex(raw as `0x${string}`)) as unknown[]);
+        const decoded: unknown[] = value.dec(fromHex(raw));
+        return toEventRecords(decoded);
     } catch {
         return null;
     }

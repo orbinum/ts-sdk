@@ -1,14 +1,14 @@
-type Bin = string | { asHex(): string };
-type Enum<T extends string, V = undefined> = { type: T; value: V };
-type Num = bigint | number | string;
-type At = { at: 'best' };
-
 /**
  * The slice of PAPI's untyped API the staking reads use, so a renamed item fails here
  * rather than at every call site. Binary values are `0x` hex, or an object that renders
  * as one; `EraPruning.FastUnbond` holds the active era it was worked out for, the
  * bonding duration used, and the result.
  */
+type Bin = string | { asHex(): string };
+type Enum<T extends string, V = undefined> = { type: T; value: V };
+type Num = bigint | number | string;
+type At = { at: 'best' };
+
 export type StakingStorage = {
     query: {
         Staking: {

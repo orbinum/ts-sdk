@@ -8,17 +8,15 @@ export function setCommissionClaimPermissionCallArgs(
     permission: CommissionClaimPermission | null
 ) {
     const pool_id = poolIdArg(id, 'setCommissionClaimPermission');
-    switch (permission === null ? null : permission?.type) {
-        case null:
-            return { pool_id, permission: undefined };
+    if (permission === null) return { pool_id, permission: undefined };
+    switch (permission?.type) {
         case 'Permissionless':
             return {
                 pool_id,
                 permission: { type: 'Permissionless', value: undefined },
             };
         case 'Account': {
-            const { account } = permission as { account: string };
-            const value = toSs58(account, 'setCommissionClaimPermission.account');
+            const value = toSs58(permission.account, 'setCommissionClaimPermission.account');
             return { pool_id, permission: { type: 'Account', value } };
         }
         default:

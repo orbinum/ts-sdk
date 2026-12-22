@@ -1,4 +1,4 @@
-import { assertDecimals } from '../decimal/assert-decimals';
+import { assertDecimals } from '../decimal';
 
 /**
  * An amount as a plain decimal with no grouping, so it round-trips through

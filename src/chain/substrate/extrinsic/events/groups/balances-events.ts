@@ -1,6 +1,7 @@
 import type { FieldGet } from '../../field-get';
 
-const WHO_AMOUNT = new Set([
+/** Balances event data by name, for event `e` (lowercase, no underscores); null for another. */
+const WHO_AMOUNT: readonly string[] = [
     'reserved',
     'unreserved',
     'deposit',
@@ -14,9 +15,8 @@ const WHO_AMOUNT = new Set([
     'unlocked',
     'frozen',
     'thawed',
-]);
+];
 
-/** Balances event data by name, for event `e` (lowercase, no underscores); null for another. */
 export function balancesEvents(e: string, get: FieldGet): Record<string, unknown> | null {
     if (e === 'endowed')
         return { account: get(0, 'account'), free_balance: get(1, 'free_balance') };
@@ -24,7 +24,7 @@ export function balancesEvents(e: string, get: FieldGet): Record<string, unknown
     if (e === 'transfer')
         return { from: get(0, 'from'), to: get(1, 'to'), amount: get(2, 'amount') };
     if (e === 'balanceset') return { who: get(0, 'who'), free: get(1, 'free') };
-    if (WHO_AMOUNT.has(e)) return { who: get(0, 'who'), amount: get(1, 'amount') };
+    if (WHO_AMOUNT.includes(e)) return { who: get(0, 'who'), amount: get(1, 'amount') };
     if (e === 'reserverepatriated') {
         return {
             from: get(0, 'from'),

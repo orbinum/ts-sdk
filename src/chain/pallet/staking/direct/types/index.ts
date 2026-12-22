@@ -1,3 +1,4 @@
+/** The types of direct staking, of an account and of an era. */
 export type {
     RewardDestination,
     SessionKeysWithProof,

@@ -1,9 +1,9 @@
 import { Keccak256 } from '@polkadot-api/substrate-bindings';
 import { toHex } from '../../../foundation';
 
+/** topic0 of the token standards' events, derived from their signatures. */
 const topic = (signature: string) => toHex(Keccak256(new TextEncoder().encode(signature)));
 
-/** topic0 of the token standards' events, derived from their signatures. */
 export const ERC_EVENT_TOPICS = {
     Transfer: topic('Transfer(address,address,uint256)'),
     Approval: topic('Approval(address,address,uint256)'),

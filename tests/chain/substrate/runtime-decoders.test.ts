@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+/** Tests for RuntimeDecoders. */
 vi.mock('@polkadot-api/metadata-builders', () => ({
     getDynamicBuilder: vi.fn().mockReturnValue('builder'),
     getLookupFn: vi.fn(),
@@ -16,7 +17,6 @@ import { getDynamicBuilder } from '@polkadot-api/metadata-builders';
 import { getExtrinsicDecoder } from '@polkadot-api/tx-utils';
 import { RuntimeDecoders } from '../../../src/chain/substrate/decoders';
 
-/** Tests for RuntimeDecoders. */
 const rpc = (spec = 17) =>
     vi.fn(async (method: string) =>
         method === 'state_getRuntimeVersion' ? { specVersion: spec } : '0x6d657461'

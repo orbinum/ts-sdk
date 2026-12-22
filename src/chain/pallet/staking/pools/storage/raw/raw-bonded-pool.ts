@@ -1,8 +1,8 @@
 import type { PoolState } from '../../types';
 
+/** A pool as `NominationPools.BondedPools` stores it. */
 type Enum<T extends string, V = undefined> = { type: T; value: V };
 
-/** A pool as `NominationPools.BondedPools` stores it. */
 export type RawBondedPool = {
     commission: {
         current?: [number, string];

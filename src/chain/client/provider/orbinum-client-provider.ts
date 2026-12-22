@@ -14,8 +14,6 @@ import type {
     StatusListener,
 } from './types';
 
-const INFLIGHT_TOLERANCE_FACTOR = 3;
-
 /**
  * Manages one `OrbinumClient`'s lifecycle: heartbeat monitoring, exponential-backoff
  * reconnection and status events; one per application. `connect()` is a no-op unless
@@ -44,6 +42,8 @@ const INFLIGHT_TOLERANCE_FACTOR = 3;
  *     provider.connect();
  *     const client = await provider.getOrbinumClient();
  */
+const INFLIGHT_TOLERANCE_FACTOR = 3;
+
 export class OrbinumClientProvider {
     private readonly config: ClientProviderConfig;
     private readonly settings: ProviderSettings;

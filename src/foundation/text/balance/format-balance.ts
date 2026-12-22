@@ -1,8 +1,6 @@
 import { bigintFormatUnits, isBigIntLikeInteger, normalizeDecimalForDisplay } from '../decimal';
 import type { FormatOptions } from './format-options';
 
-const MAX_RAW_LENGTH = 100;
-
 /**
  * A raw on-chain amount, in the smallest unit, for people: thousands grouped with
  * commas, a dot for the decimal point, trailing zeros trimmed, and the symbol appended.
@@ -15,6 +13,8 @@ const MAX_RAW_LENGTH = 100;
  * render as zero: a balance nobody can
  * explain is worse than a visible zero.
  */
+const MAX_RAW_LENGTH = 100;
+
 export function formatBalance(
     raw: string | bigint | number | null | undefined,
     options: FormatOptions = {}

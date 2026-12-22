@@ -1,3 +1,7 @@
+/**
+ * The types of a pool: its state, roles, summary, pending slashes, and the pools
+ * configuration.
+ */
 export type { Pool } from './pool';
 export type { PoolPendingSlash } from './pool-pending-slash';
 export type { PoolRoles } from './pool-roles';

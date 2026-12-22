@@ -1,7 +1,7 @@
+/** The slice of PAPI's untyped API the shielded-pool reads use, so a renamed storage item fails here rather than at every call site. */
 type At = { at: 'best' };
 type Quote = bigint | number | string | undefined;
 
-/** The slice of PAPI's untyped API the shielded-pool reads use, so a renamed storage item fails here rather than at every call site. */
 export type ShieldedPoolStorage = {
     query: {
         ShieldedPool: {

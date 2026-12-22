@@ -1,3 +1,6 @@
+/**
+ * AccountId32 accounts: their SS58 form under Orbinum's prefix, the conversions between SS58 and hex, and the checks for a Substrate address and a pallet account.
+ */
 export { ACCOUNT_ID_BYTES } from './account-id-bytes';
 export { accountIdHexToSs58 } from './account-id-hex-to-ss58';
 export { addressToAccountIdHex } from './address-to-account-id-hex';

@@ -1,5 +1,6 @@
 import type { RawPrivatePool } from './raw';
 
+/** The storage and constants private staking reads, through PAPI's untyped API. */
 type Num = bigint | number | string;
 type At = { at: 'best' };
 type Value<T> = { getValue(at?: At): Promise<T> };
@@ -8,7 +9,6 @@ type StorageMap<K extends unknown[], T> = {
     getEntries(at?: At): Promise<{ keyArgs: K; value: T }[]>;
 };
 
-/** The storage and constants private staking reads, through PAPI's untyped API. */
 export type PrivateStakingStorage = {
     query: {
         PrivateStaking: {

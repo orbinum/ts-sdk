@@ -14,7 +14,9 @@ export async function readSessionValidators(
             store.keys.enc(),
             blockHash,
         ]);
-        return raw ? (store.value.dec(fromHex(raw as `0x${string}`)) as string[]) : [];
+        if (!raw) return [];
+        const validators: string[] = store.value.dec(fromHex(raw));
+        return validators;
     } catch {
         return [];
     }

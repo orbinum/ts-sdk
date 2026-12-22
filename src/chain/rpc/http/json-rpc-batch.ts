@@ -16,7 +16,7 @@ export async function jsonRpcBatch<T extends unknown[]>(
     calls: JsonRpcCall[],
     options: BatchOptions = {}
 ): Promise<T> {
-    if (calls.length === 0) return [] as unknown as T;
+    if (calls.length === 0) return batchResults<T>([], []);
 
     const body = calls.map((c, i) => ({
         id: i,

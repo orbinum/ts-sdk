@@ -1,5 +1,11 @@
 import type { TypedData } from './typed-data';
 
+/**
+ * Refuses typed data whose shape an honest dapp never sends, before any of it is
+ * hashed: at most 64 struct types of at most 64 members, identifier names, member
+ * types of at most 4 array dimensions, no member declared twice. Keeps a hostile
+ * request from costing the wallet unbounded time or memory.
+ */
 const MAX_STRUCTS = 64;
 const MAX_FIELDS = 64;
 const NAME = /^[A-Za-z_$][\w$]{0,63}$/;
@@ -8,12 +14,6 @@ const TYPE = /^[A-Za-z_$][\w$]{0,63}(\[\d{0,6}\]){0,4}$/;
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/**
- * Refuses typed data whose shape an honest dapp never sends, before any of it is
- * hashed: at most 64 struct types of at most 64 members, identifier names, member
- * types of at most 4 array dimensions, no member declared twice. Keeps a hostile
- * request from costing the wallet unbounded time or memory.
- */
 export function checkTypedDataShape(typedData: unknown): asserts typedData is TypedData {
     if (!isRecord(typedData)) throw new Error('typedData: expected an object');
     const { types, primaryType, domain, message } = typedData;

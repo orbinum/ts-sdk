@@ -1,3 +1,4 @@
+/** The types the privacy RPC endpoints answer with. */
 export type { PrivacyMerkleProof } from './privacy-merkle-proof';
 export type { RpcRequester } from './rpc-requester';
 export type { RpcV2LeafWindow } from './rpc-v2-leaf-window';

@@ -1,5 +1,4 @@
-import { kbAdd } from '../field/kb-add';
-import { kbMul } from '../field/kb-mul';
+import { kbAdd, kbMul } from '../field';
 import { MDS_FIRST_ROW, ROUND_CONSTANTS } from './poseidon1-constants';
 
 /**

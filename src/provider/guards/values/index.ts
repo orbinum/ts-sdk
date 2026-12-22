@@ -1,3 +1,7 @@
+/**
+ * Shape checks for the single values the method guards are built from: addresses, hex
+ * data and quantities, planck amounts, PQ bundles, records and bounded UTF-8 text.
+ */
 export { isEvmAddressShape } from './is-evm-address-shape';
 export { isHexData } from './is-hex-data';
 export { isHexQuantity } from './is-hex-quantity';

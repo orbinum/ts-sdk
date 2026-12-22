@@ -1,4 +1,4 @@
-import { assertExpectedGenesis } from '../payload/assert-expected-genesis';
+import { assertExpectedGenesis } from '../payload';
 import { transactionTextGenesis } from './transaction-text-genesis';
 
 /** Throws, before anything is signed, unless `bytes` is a transaction text whose `chain:` line names `expected` (no `expected` checks only that it is a transaction text). */

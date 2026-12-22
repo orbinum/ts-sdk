@@ -1,9 +1,9 @@
 import type { PoolState } from '../../../types';
 import { poolIdArg, unitVariant } from '../shared';
 
+/** `set_state`'s arguments: the pool and its new state. */
 const POOL_STATES: readonly PoolState[] = ['Open', 'Blocked', 'Destroying'];
 
-/** `set_state`'s arguments: the pool and its new state. */
 export function setStateCallArgs(id: number, state: PoolState) {
     return {
         pool_id: poolIdArg(id, 'setState'),

@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pro rata, so below a share price of one (after a slash) it estimates the pro-rata count.
 - **`MessageFeeUpdated`** carries the ISMP charge as weights (`weight`, `byteWeight`), priced
   at the current fee multiplier.
+- **`@orbinum/arch` checks the sources** (`pnpm arch`, in `pnpm check`): one header per file
+  right after its imports, every cast with a `SAFETY:` note, no instance built at module scope,
+  imports through each folder's barrel, and the layers ranked in `arch.config.json`.
 
 ### Added
 

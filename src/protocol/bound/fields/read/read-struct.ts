@@ -1,3 +1,4 @@
 /** A decoded struct's fields by name; empty for anything else. */
-export const readStruct = (v: unknown): Record<string, unknown> =>
-    v && typeof v === 'object' ? (v as Record<string, unknown>) : {};
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
+export const readStruct = (v: unknown): Record<string, unknown> => (isRecord(v) ? v : {});

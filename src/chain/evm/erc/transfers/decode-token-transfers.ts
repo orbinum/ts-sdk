@@ -3,6 +3,13 @@ import { ERC_EVENT_TOPICS } from '../erc-event-topics';
 import type { DecodedTokenTransfer } from './decoded-token-transfer';
 import type { EvmLogLike } from './evm-log-like';
 
+/**
+ * The token transfers one log records: one for `Transfer` (ERC-20 with 3 topics,
+ * ERC-721 with 4) and `TransferSingle`, one per id for `TransferBatch` (at most
+ * `MAX_BATCH`, read only from arrays the log's data actually holds). Empty for any
+ * other log, or a malformed one: a log comes from any contract, so nothing in it is
+ * trusted, and a reply that is not strings is empty too, never a throw.
+ */
 const words = (data: string): string[] => {
     const clean = data.startsWith('0x') ? data.slice(2) : data;
     const out: string[] = [];
@@ -33,13 +40,6 @@ function batchOf(w: string[]): { ids: bigint[]; values: bigint[] } | null {
     return { ids: read(ids), values: read(values) };
 }
 
-/**
- * The token transfers one log records: one for `Transfer` (ERC-20 with 3 topics,
- * ERC-721 with 4) and `TransferSingle`, one per id for `TransferBatch` (at most
- * `MAX_BATCH`, read only from arrays the log's data actually holds). Empty for any
- * other log, or a malformed one: a log comes from any contract, so nothing in it is
- * trusted, and a reply that is not strings is empty too, never a throw.
- */
 export function decodeTokenTransfers(log: EvmLogLike): DecodedTokenTransfer[] {
     try {
         const token = log.address.toLowerCase();

@@ -10,6 +10,10 @@ import { ZERO_SIZED_EXTENSIONS } from './zero-sized-extensions';
  * extension (era, nonce, tip, metadata-hash mode), then the implicit data (versions,
  * genesis, block, metadata hash). Never its blake2_256. Throws for any extension list
  * but the runtime's.
+ *
+ * SAFETY: pjs sets `mode` 1 only together with a `metadataHash`; a payload in mode 1
+ * without one fails in `fromHex`, as a malformed payload should, rather than signing
+ * without the hash.
  */
 export function signingPayload(p: PjsPayload): Uint8Array {
     const extensions = p.signedExtensions.filter((id) => !ZERO_SIZED_EXTENSIONS.includes(id));

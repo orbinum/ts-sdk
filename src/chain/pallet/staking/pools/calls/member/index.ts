@@ -1,3 +1,7 @@
+/**
+ * A pool member's extrinsics: join, bond extra, unbond, withdraw, claim payouts, and set
+ * the claim permission.
+ */
 export { bondExtra } from './bond-extra';
 export { bondExtraOther } from './bond-extra-other';
 export { claimPayout } from './claim-payout';

@@ -1,3 +1,4 @@
+/** Reading blocks: by hash or number, their author, and their timestamp. */
 export { auraSlot, authorFromSlot, readSessionValidators } from './author';
 export type { BlockSource } from './block-source';
 export { getBlock } from './get-block';

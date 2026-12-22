@@ -6,10 +6,6 @@ import { assertTextForChain, refuseTransactionText } from '../message';
 import type { SignEd25519 } from './sign-ed25519';
 import { textSignPayload } from './text-sign-payload';
 
-type Ed25519TextSigner = ReturnType<typeof getTxCreatorFromPjs> & {
-    signTransactionText: SignEd25519;
-};
-
 /**
  * The `SubstrateSigner` of an ed25519 account. polkadot-api's pjs creator does the rest
  * (nonce, mortality, tip, fee estimation, assembling the extrinsic), and the signature
@@ -23,7 +19,16 @@ type Ed25519TextSigner = ReturnType<typeof getTxCreatorFromPjs> & {
  * one whose `chain:` line names it (`genesisGuarded` holds it to the client's chain too), for an app that wraps this signer
  * in its own to show the text while the account's wallet asks (the wrapper renders it
  * from the payload, so it is the transaction being signed).
+ *
+ * SAFETY: `creator` forwards every call to a pjs creator built for the same key and
+ * signature type, and gets `publicKey` and `signBytes` beside it; only the optional `asset`
+ * option, which this chain's `ChargeAssetTxPayment` never takes, keeps the compiler from
+ * seeing the two as one type.
  */
+type Ed25519TextSigner = ReturnType<typeof getTxCreatorFromPjs> & {
+    signTransactionText: SignEd25519;
+};
+
 export function getEd25519TextSigner(
     address: string,
     sign: SignEd25519,

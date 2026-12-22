@@ -1,12 +1,12 @@
 import { assertU32 } from '../../../../protocol/bound/fields/ints';
 import type { SubstrateClient } from '../../../substrate/client';
-import type { FeeParameters } from '../types/fee-parameters';
+import type { FeeParameters } from '../types';
 import { u128FromNode } from '../../shared/answers';
 import { shieldedPoolReads } from './shielded-pool-reads';
 
+/** The fee schedule in force (`ShieldedPoolRuntimeApi.fee_parameters`), refused when the node answers a boundary fee above 100 % or an amount out of range. */
 const PPM = 1_000_000;
 
-/** The fee schedule in force (`ShieldedPoolRuntimeApi.fee_parameters`), refused when the node answers a boundary fee above 100 % or an amount out of range. */
 export async function readFeeParameters(substrate: SubstrateClient): Promise<FeeParameters> {
     const p = await shieldedPoolReads(substrate).apis.ShieldedPoolRuntimeApi.fee_parameters({
         at: 'best',

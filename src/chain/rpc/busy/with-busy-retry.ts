@@ -1,13 +1,13 @@
 import { isServerBusyError } from '../../../protocol';
 import type { BusyRetryOptions } from './busy-retry-options';
 
-const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
 /**
  * Runs `request`, retrying only while the node answers busy (what "busy" means is
  * `protocol/node-errors`). Any other error, and the last busy one, propagates
  * unchanged.
  */
+const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 export async function withBusyRetry<T>(
     request: () => Promise<T>,
     { attempts = 4, baseDelayMs = 150, sleep = defaultSleep }: BusyRetryOptions = {}

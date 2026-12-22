@@ -1,13 +1,6 @@
 import type { PolkadotClient } from 'polkadot-api';
 import type { MetadataCache } from '../../substrate/metadata-cache';
 
-type OrbinumClientCommon = {
-    evmRpc?: string;
-    evmRpcPeer?: string;
-    evmOverWs?: boolean;
-    expectedGenesis?: string;
-};
-
 /**
  * Configuration passed to `OrbinumClient.connect()`. Either the client opens its own
  * WebSocket (`substrateWs`, e.g. `ws://localhost:9944`, with `connectTimeoutMs`
@@ -27,6 +20,13 @@ type OrbinumClientCommon = {
  * signer is handed a transaction for another; without it the node's own genesis is
  * pinned at connect.
  */
+type OrbinumClientCommon = {
+    evmRpc?: string;
+    evmRpcPeer?: string;
+    evmOverWs?: boolean;
+    expectedGenesis?: string;
+};
+
 export type OrbinumClientConfig = OrbinumClientCommon &
     (
         | {

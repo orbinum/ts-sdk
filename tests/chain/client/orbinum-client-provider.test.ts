@@ -9,6 +9,9 @@ import type { ConnectionStatus } from '../../../src/chain/client/provider';
 /**
  * Tests for `OrbinumClientProvider`: `connect`, `getOrbinumClient`, `onStatusChange`,
  * `reset`, `rpcSend`, `evmRpc` and `evmRpcBatch`.
+ *
+ * `makeProvider`: the heartbeat interval and the reconnect delay are so large that
+ * neither fires on its own during a test.
  */
 vi.mock('../../../src/chain/client/orbinum-client', () => ({
     OrbinumClient: {
@@ -38,9 +41,9 @@ function makeProvider(
     return new OrbinumClientProvider({
         substrateWs: 'ws://localhost:9944',
         connectTimeoutMs: 100,
-        heartbeatIntervalMs: 999_999, // very large so heartbeat never fires in tests
+        heartbeatIntervalMs: 999_999,
         heartbeatTimeoutMs: 50,
-        reconnectBaseMs: 999_999, // very large so reconnect doesn't auto-fire
+        reconnectBaseMs: 999_999,
         reconnectMaxMs: 999_999,
         ...overrides,
     });

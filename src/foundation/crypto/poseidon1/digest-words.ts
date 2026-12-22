@@ -1,5 +1,5 @@
 import { fromHex, isHexOfLength } from '../../encoding';
-import { isCanonicalDigest } from '../field/is-canonical-digest';
+import { isCanonicalDigest } from '../field';
 import { DIGEST_BYTES, DIGEST_ELEMENTS } from './digest-size';
 
 /**

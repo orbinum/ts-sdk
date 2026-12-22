@@ -2,6 +2,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SubstrateClient } from '../../../src/chain/substrate/client';
 import { buildDataProxy, toEventRecords } from '../../../src/chain/substrate/reads/events';
 
+/**
+ * Tests for `SubstrateClient`: `connect`, `request`, `batchRequest`, `getChainInfo`,
+ * `getHealth`, `getNodeVersion`, `getGenesisHash`, `polkadotClient`, `blocks$`,
+ * `getBlockHeader` and more; also toEventRecords and buildDataProxy. The connection
+ * timeout case uses a `system_name` probe that never resolves.
+ */
+
 vi.mock('polkadot-api/ws', () => ({
     getWsProvider: vi.fn().mockReturnValue('mock-provider'),
     WsEvent: { CONNECTING: 'CONNECTING', CONNECTED: 'CONNECTED', ERROR: 'ERROR', CLOSE: 'CLOSE' },
@@ -38,11 +45,6 @@ import { getDynamicBuilder, getLookupFn } from '@polkadot-api/metadata-builders'
 import { decAnyMetadata, unifyMetadata } from '@polkadot-api/substrate-bindings';
 import type { EventRecord } from '../../../src/chain/substrate/types/index';
 
-/**
- * Tests for `SubstrateClient`: `connect`, `request`, `batchRequest`, `getChainInfo`,
- * `getHealth`, `getNodeVersion`, `getGenesisHash`, `polkadotClient`, `blocks$`,
- * `getBlockHeader` and more; also toEventRecords and buildDataProxy.
- */
 type MockPapi = {
     _request: ReturnType<typeof vi.fn>;
     getMetadata: ReturnType<typeof vi.fn>;
@@ -165,7 +167,7 @@ describe('SubstrateClient.connect', () => {
 
     it('throws on connection timeout', async () => {
         const hangingPapi = makeMockPapi({
-            _request: vi.fn().mockReturnValue(new Promise(() => {})), // never resolves
+            _request: vi.fn().mockReturnValue(new Promise(() => {})),
         });
         vi.mocked(createClient).mockReturnValue(hangingPapi as never);
 

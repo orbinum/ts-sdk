@@ -4,14 +4,6 @@ import { checkTypedDataShape } from './check-typed-data-shape';
 import type { TypedData, TypedDataField } from './typed-data';
 import { typedDataStructHash } from './typed-data-struct-hash';
 
-const DOMAIN_FIELDS: TypedDataField[] = [
-    { name: 'name', type: 'string' },
-    { name: 'version', type: 'string' },
-    { name: 'chainId', type: 'uint256' },
-    { name: 'verifyingContract', type: 'address' },
-    { name: 'salt', type: 'bytes32' },
-];
-
 /**
  * The 32 bytes `eth_signTypedData_v4` signs:
  * `keccak256(0x19 0x01 ‖ domainSeparator ‖ hashStruct(primaryType, message))`.
@@ -21,6 +13,14 @@ const DOMAIN_FIELDS: TypedDataField[] = [
  * implementations do. Typed data whose shape no honest dapp sends (see
  * `checkTypedDataShape`), or nested past 16 levels or past 4096 members in all, throws.
  */
+const DOMAIN_FIELDS: TypedDataField[] = [
+    { name: 'name', type: 'string' },
+    { name: 'version', type: 'string' },
+    { name: 'chainId', type: 'uint256' },
+    { name: 'verifyingContract', type: 'address' },
+    { name: 'salt', type: 'bytes32' },
+];
+
 export function typedDataHash(typedData: TypedData): Uint8Array {
     checkTypedDataShape(typedData);
     const types = {

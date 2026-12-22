@@ -4,12 +4,15 @@ import { MAX_BLOCK_SCAN } from '../node';
 import type { RawEvmBlock, RawEvmReceipt, RawEvmTx } from '../node';
 import type { EvmTxSummary } from '../types';
 
-const CHUNK = 50;
-
 /**
  * Summaries of every transaction sent from or to `address` in the last `maxBlocks`
  * (at most 1000) blocks, latest block first; blocks are read in batches of 50.
+ *
+ * SAFETY: blocks are requested with full transactions (`eth_getBlockByNumber` with `true`),
+ * so each entry of `transactions` is a transaction object rather than a hash.
  */
+const CHUNK = 50;
+
 export async function getTransactionsByAddress(
     evm: Pick<EvmClient, 'getBlockNumber' | 'batchRequest'>,
     address: string,
@@ -29,7 +32,7 @@ export async function getTransactionsByAddress(
                     params: [`0x${n.toString(16)}`, true],
                 }))
             )
-            .catch(() => slice.map(() => null) as (RawEvmBlock | null)[]);
+            .catch((): (RawEvmBlock | null)[] => slice.map(() => null));
         blocks.push(...part);
     }
 

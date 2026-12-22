@@ -1,5 +1,6 @@
 import type { FieldGet } from '../../field-get';
 
+/** `EVM` call args by name, for call `m` (lowercase); null for a call not known here. */
 const txFields = (get: FieldGet, from: number) => ({
     gas_limit: get(from, 'gas_limit'),
     max_fee_per_gas: get(from + 1, 'max_fee_per_gas'),
@@ -9,7 +10,6 @@ const txFields = (get: FieldGet, from: number) => ({
     authorization_list: get(from + 5, 'authorization_list'),
 });
 
-/** `EVM` call args by name, for call `m` (lowercase); null for a call not known here. */
 export function evmArgs(m: string, get: FieldGet): Record<string, unknown> | null {
     if (m === 'withdraw') return { address: get(0, 'address'), value: get(1, 'value') };
     if (m === 'call') {

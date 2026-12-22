@@ -1,14 +1,14 @@
 import type { PrivateCallStep } from '../types';
 
-const CALL_GAS = 21_000n;
-const ZERO_BYTE_GAS = 4n;
-const NON_ZERO_BYTE_GAS = 16n;
-
 /**
  * The gas the EVM charges `steps` before running them: a call's base cost and its
  * calldata, by zero and non-zero bytes. The runtime refuses a limit below it, so the
  * fee grows with a call's size, which an unsigned spend pays no length fee for.
  */
+const CALL_GAS = 21_000n;
+const ZERO_BYTE_GAS = 4n;
+const NON_ZERO_BYTE_GAS = 16n;
+
 export function privateCallIntrinsicGas(steps: readonly PrivateCallStep[]): bigint {
     let gas = 0n;
     for (const step of steps) {

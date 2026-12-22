@@ -1,3 +1,7 @@
+/**
+ * The lines a text signature shows for each call: shields, staking, pools, commission,
+ * members, and the call itself.
+ */
 export { callDetails } from './call-details';
 export { commissionDetails } from './commission-details';
 export { memberLine } from './member-line';

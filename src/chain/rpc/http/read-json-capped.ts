@@ -1,11 +1,11 @@
-const DEFAULT_MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
-
 /**
  * The JSON body of `res`, read as a stream and refused once past `maxBytes` (64 MiB):
  * the node chooses the size, so reading it whole would let a hostile or broken one
  * exhaust the client's memory. A declared `Content-Length` over the cap is refused
  * before any of the body is read. A response without a body stream is read whole.
  */
+const DEFAULT_MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
+
 export async function readJsonCapped(
     res: Response,
     maxBytes: number = DEFAULT_MAX_RESPONSE_BYTES
