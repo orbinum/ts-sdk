@@ -83,4 +83,4 @@ CHANGELOG.md the changes of each version
 
 ## License
 
-[MIT](LICENSE)
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE).
