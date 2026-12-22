@@ -29,6 +29,7 @@ type State = {
     balance?: bigint;
     nominations?: { targets: string[] } | undefined;
     sweep?: object | undefined;
+    hold?: number;
 };
 
 const bondedPool = (over: Partial<Record<string, unknown>> = {}) => ({
@@ -90,6 +91,8 @@ function node(state: State = {}) {
             'PrivateStaking.Escrow': ORB,
             'PrivateStaking.EntryEscrow': 0n,
             'PrivateStaking.AssetPool': (asset: unknown) => (asset === 7 ? POOL : undefined),
+            'PrivateStaking.SlashHolds': (pool: unknown) =>
+                pool === POOL ? state.hold : undefined,
         },
         entries: {
             'PrivateStaking.Entries': state.queue ?? [],
@@ -105,11 +108,12 @@ function node(state: State = {}) {
             'PrivateStaking.VirtualOffset': ORB,
             'PrivateStaking.MaxQueue': 2,
             'PrivateStaking.MaxPages': 1,
+            'PrivateStaking.MaxEntryWait': 4,
             'Balances.ExistentialDeposit': ORB,
-            'ShieldedPool.MinSpendFee': ORB / 1000n,
             'Staking.BondingDuration': 28,
         },
         apis: {
+            'ShieldedPoolRuntimeApi.storage_price': ORB / 1000n,
             'NominationPoolsApi.pool_balance': state.balance ?? 1_000n * ORB,
             'NominationPoolsApi.points_to_balance': (_id: unknown, points: unknown) => points,
             'NominationPoolsApi.pending_rewards': 2n * ORB,
@@ -143,6 +147,13 @@ describe('PrivateStakingModule.entryRefusal', () => {
                 }),
             }).entryRefusal(POOL, ORB)
         ).toBe('NotPrivate');
+        expect(await module({ hold: 6 }).entryRefusal(POOL, ORB)).toBe('SlashPending');
+        expect(
+            await module({
+                hold: 6,
+                pool: bondedPool({ state: { type: 'Blocked', value: undefined } }),
+            }).entryRefusal(POOL, ORB)
+        ).toBe('SlashPending');
         expect(
             await module({
                 pool: bondedPool({ state: { type: 'Blocked', value: undefined } }),
@@ -171,6 +182,12 @@ describe('PrivateStakingModule.entryRefusal', () => {
         ).toBeNull();
     });
 
+    it('takes entries again from the era a slash hold ends', async () => {
+        const member = { points: 50n * ORB, unbonding_eras: [] };
+        expect(await module({ member, hold: 5 }).entryRefusal(POOL, 2n * ORB)).toBeNull();
+        expect(await module({ member, hold: 3 }).entryRefusal(POOL, 2n * ORB)).toBeNull();
+    });
+
     it('refuses an entry when this era’s queue is full', async () => {
         const full = [{ keyArgs: [POOL, [5, 0]], value: [1, 2] }];
         expect(await module({ queue: full }).entryRefusal(POOL, 2n * ORB)).toBe('QueueFull');
@@ -193,6 +210,9 @@ describe('PrivateStakingModule reads', () => {
         expect(await m.poolOfAsset(8)).toBeNull();
         expect(await m.minEntry()).toBe(ORB);
         expect(m.memberAddress(POOL)).toBe(MEMBER);
+        expect(await m.maxEntryWait()).toBe(4);
+        expect(await m.slashHold(POOL)).toBeNull();
+        expect(await module({ hold: 9 }).slashHold(POOL)).toBe(9);
     });
 
     it('prices shares from the member’s points and the rewards not compounded yet', async () => {

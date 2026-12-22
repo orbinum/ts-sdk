@@ -2,11 +2,13 @@
 export {
     readActiveEra,
     readEntryQueueFull,
+    readMaxEntryWait,
     readMinPrivateEntry,
     readPoolSweeping,
     readPrivatePool,
     readPrivatePoolOfAsset,
     readPrivatePools,
+    readSlashHold,
 } from './pool';
 export {
     readExitUnbondingEras,

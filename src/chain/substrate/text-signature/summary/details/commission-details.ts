@@ -4,6 +4,14 @@ import type { Line } from '../fields';
 import { SCALE_SIZE } from '../scale';
 import { poolLine } from './pool-line';
 
+/**
+ * The commission calls of a pool's root, after the `u32` pool id; null for bytes that
+ * are not exactly the call. `set_commission` takes `Option<(Perbill, AccountId32)>`:
+ * the rate and its payee, who receives every later claim, or `none`;
+ * `set_commission_change_rate` a `Perbill` then a `u32` block count;
+ * `set_commission_claim_permission` who may claim besides the root
+ * (`Option<CommissionClaimPermission>`).
+ */
 const { ACCOUNT_ID, U32 } = SCALE_SIZE;
 
 const commissionClaimPermission = (bytes: Uint8Array): string | null => {
@@ -15,14 +23,6 @@ const commissionClaimPermission = (bytes: Uint8Array): string | null => {
     return null;
 };
 
-/**
- * The commission calls of a pool's root, after the `u32` pool id; null for bytes that
- * are not exactly the call. `set_commission` takes `Option<(Perbill, AccountId32)>`:
- * the rate and its payee, who receives every later claim, or `none`;
- * `set_commission_change_rate` a `Perbill` then a `u32` block count;
- * `set_commission_claim_permission` who may claim besides the root
- * (`Option<CommissionClaimPermission>`).
- */
 export function commissionDetails(args: Uint8Array, fn: string): Line[] | null {
     const pool = poolLine(args);
     const rest = args.slice(U32);

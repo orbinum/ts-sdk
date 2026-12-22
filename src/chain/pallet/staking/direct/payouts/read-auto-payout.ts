@@ -1,6 +1,15 @@
 import type { SubstrateClient } from '../../../../substrate/client';
 import type { AutoPayoutStatus } from '../types';
 
+/**
+ * What the chain is paying on its own: the era being paid (pages paid so far: whole
+ * validators before the cursor, then its page), the queued ones, and the pause.
+ *
+ * SAFETY: `substrate.unsafe` is polkadot-api's untyped API, which has no descriptors to
+ * type it; the cast names the shape of the storage and constants of `AutoPayout` and
+ * `Staking` the runtime's metadata declares, and an entry the runtime lacks throws when it
+ * is read.
+ */
 type CurrentEra = {
     era: number;
     validators: { stash: string; pages: number }[];
@@ -27,10 +36,6 @@ const pagesDone = (current: CurrentEra): number =>
     current.validators.slice(0, current.validator).reduce((sum, v) => sum + v.pages, 0) +
     current.page;
 
-/**
- * What the chain is paying on its own: the era being paid (pages paid so far: whole
- * validators before the cursor, then its page), the queued ones, and the pause.
- */
 export async function readAutoPayout(substrate: SubstrateClient): Promise<AutoPayoutStatus> {
     const { query, constants } = substrate.unsafe as unknown as AutoPayoutReads;
     const { AutoPayout } = query;

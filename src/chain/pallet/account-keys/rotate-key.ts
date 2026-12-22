@@ -4,14 +4,7 @@ import type { TxResult } from '../../client/types';
 import type { SubstrateClient } from '../../substrate/client';
 import { callUnsafeTx, resolveTx } from '../../tx';
 import type { SubmitOptions } from '../../tx';
-
-/** A key rotation: the new key, its `signBindKey` proof, and the bound key's `signRotateKey` consent for `nonce`. */
-export type KeyRotation = {
-    publicKey: Uint8Array;
-    proof: Uint8Array;
-    consent: Uint8Array;
-    nonce: number;
-};
+import type { KeyRotation } from './key-rotation';
 
 /**
  * Replaces the key registered for the signer's account (`AccountKeys.rotate_key`). `proof` is
@@ -29,7 +22,7 @@ export function rotateKey(
     signer: SubstrateSigner,
     options?: SubmitOptions
 ): Promise<TxResult> {
-    if (publicKey.length !== ML_DSA_44.publicKeyBytes) {
+    if (!(publicKey instanceof Uint8Array) || publicKey.length !== ML_DSA_44.publicKeyBytes) {
         throw new Error(
             `accountKeys.rotateKey.publicKey: expected ${ML_DSA_44.publicKeyBytes} bytes`
         );
@@ -38,7 +31,7 @@ export function rotateKey(
         ['proof', proof],
         ['consent', consent],
     ] as const) {
-        if (sig.length !== ML_DSA_44.signatureBytes) {
+        if (!(sig instanceof Uint8Array) || sig.length !== ML_DSA_44.signatureBytes) {
             throw new Error(
                 `accountKeys.rotateKey.${name}: expected ${ML_DSA_44.signatureBytes} bytes`
             );

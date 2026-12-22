@@ -1,3 +1,6 @@
+/**
+ * 20-byte EVM addresses: parsing, normalizing, cleaning and validating them, including their EIP-55 checksum.
+ */
 export { cleanEvmAddress } from './clean-evm-address';
 export { EVM_ADDRESS_BYTES } from './evm-address-bytes';
 export { EVM_HEX_PATTERN } from './evm-hex-pattern';

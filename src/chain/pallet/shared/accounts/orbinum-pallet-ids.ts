@@ -4,7 +4,6 @@
  */
 export const ORBINUM_PALLET_IDS = {
     shieldedPool: 'shld/pol',
-    ismpTreasury: 'orb/ismp',
     ismpMessaging: 'orb/msgs',
     governance: 'py/trsry',
     eraFeePool: 'orb/feep',

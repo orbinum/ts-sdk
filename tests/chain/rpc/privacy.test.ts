@@ -8,8 +8,10 @@ import { hashPair, MERKLE_DEPTH, zeroHash } from '../../../src/protocol';
  * Tests for `PrivacyModule`: `getMerkleRoot`, `getMerkleProof`, `getNullifierStatus`,
  * `getPoolStats`, `getMerkleProofByCommitment`, `getSubtreeRoots` and `getLeafWindow`, each
  * node answer checked before it is believed.
+ *
+ * `WORD_AT_P`: a digest whose first little-endian word is the KoalaBear prime, never
+ * canonical.
  */
-/** A digest whose first little-endian word is the KoalaBear prime: never canonical. */
 const WORD_AT_P = '0x' + '0100007f' + '00'.repeat(44);
 const LEAVES = [11, 22, 33, 44].map((n) => wordsDigest([n, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
 const nodeProof = (local: number) => {

@@ -9,6 +9,9 @@ import type { ConnectionStatus } from '../../../src/chain/client/provider';
 /**
  * Tests for `OrbinumClientProvider`: `connect`, `getOrbinumClient`, `onStatusChange`,
  * `reset`, `rpcSend`, `evmRpc` and `evmRpcBatch`.
+ *
+ * `makeProvider`: the heartbeat interval and the reconnect delay are so large that
+ * neither fires on its own during a test.
  */
 vi.mock('../../../src/chain/client/orbinum-client', () => ({
     OrbinumClient: {
@@ -16,10 +19,16 @@ vi.mock('../../../src/chain/client/orbinum-client', () => ({
     },
 }));
 
-function makeOrbinumClient(requestResult: unknown = { peers: 1 }): OrbinumClient {
+const GENESIS = '0x' + '11'.repeat(32);
+
+function makeOrbinumClient(
+    requestResult: unknown = { peers: 1 },
+    genesis: string = GENESIS
+): OrbinumClient {
     return {
         substrate: {
             request: vi.fn().mockResolvedValue(requestResult),
+            chainGenesis: vi.fn().mockResolvedValue(genesis),
         },
         evm: null,
         destroy: vi.fn(),
@@ -32,9 +41,9 @@ function makeProvider(
     return new OrbinumClientProvider({
         substrateWs: 'ws://localhost:9944',
         connectTimeoutMs: 100,
-        heartbeatIntervalMs: 999_999, // very large so heartbeat never fires in tests
+        heartbeatIntervalMs: 999_999,
         heartbeatTimeoutMs: 50,
-        reconnectBaseMs: 999_999, // very large so reconnect doesn't auto-fire
+        reconnectBaseMs: 999_999,
         reconnectMaxMs: 999_999,
         ...overrides,
     });
@@ -652,5 +661,31 @@ describe('OrbinumClientProvider — reset while an attempt is in flight', () => 
         provider.connect();
         await provider.getOrbinumClient();
         expect(vi.mocked(OrbinumClient.connect).mock.calls[0]![0]).toMatchObject({ metadataCache });
+    });
+
+    it('pins the genesis the first connection found for every later one', async () => {
+        vi.mocked(OrbinumClient.connect).mockResolvedValueOnce(makeOrbinumClient());
+        const provider = makeProvider();
+        provider.connect();
+        await provider.getOrbinumClient();
+        expect(vi.mocked(OrbinumClient.connect).mock.calls[0]![0].expectedGenesis).toBeUndefined();
+        provider.reset();
+        vi.mocked(OrbinumClient.connect).mockResolvedValueOnce(makeOrbinumClient());
+        provider.connect();
+        await provider.getOrbinumClient();
+        expect(vi.mocked(OrbinumClient.connect).mock.calls[1]![0]).toMatchObject({
+            expectedGenesis: GENESIS,
+        });
+    });
+
+    it('connects with the expectedGenesis it is given', async () => {
+        vi.mocked(OrbinumClient.connect).mockResolvedValueOnce(makeOrbinumClient());
+        const expectedGenesis = '0x' + '22'.repeat(32);
+        const provider = makeProvider({ expectedGenesis });
+        provider.connect();
+        await provider.getOrbinumClient();
+        expect(vi.mocked(OrbinumClient.connect).mock.calls[0]![0]).toMatchObject({
+            expectedGenesis,
+        });
     });
 });

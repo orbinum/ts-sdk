@@ -18,6 +18,18 @@ import { genesisGuarded } from './genesis-guarded';
  * `expectedGenesis` (a genesis hash, any letter case): a transaction a node built for
  * another chain is refused before it is signed. Required, so no caller signs for whatever
  * chain the node serves; `SubstrateClient.submitSigned` passes the chain it pinned.
+ *
+ * SAFETY: polkadot-api's `signed` event carries the transaction's `txHash`, which the
+ * declared `UnsafeTx` event type leaves out.
+ *
+ * SAFETY: a `finalized` event carries the finalized payload (`ok`, `events`, `block`, and
+ * `dispatchError` on failure), which the declared `UnsafeTx` event type leaves out.
+ *
+ * SAFETY: so does an `inBestBlock` event, or a `txBestBlocksState` one that found the
+ * transaction, which is all that reaches the same `toTxResult` before finalization.
+ *
+ * SAFETY: the stream's error is read only through optional chaining and compared to a known
+ * name, so an error of any other shape compares unequal and is not passed on as invalid.
  */
 export function signAndSubmitTx(
     tx: UnsafeTx,
@@ -32,7 +44,8 @@ export function signAndSubmitTx(
     }
     const { onBroadcast, onSigned, resolveAt, onFinalized, onReorg, ...txOptions } = options ?? {};
     const signer = genesisGuarded(unguarded, expectedGenesis);
-    const opts = Object.keys(txOptions).length > 0 ? (txOptions as UnsafeTxOptions) : undefined;
+    const opts: UnsafeTxOptions | undefined =
+        Object.keys(txOptions).length > 0 ? txOptions : undefined;
     const atBest = resolveAt === 'best';
     if (!onBroadcast && !onSigned && !atBest) {
         return (
@@ -50,7 +63,7 @@ export function signAndSubmitTx(
                 if (event.type === 'signed')
                     onSigned?.((event as unknown as { txHash: string }).txHash);
                 if (event.type === 'broadcasted') onBroadcast?.();
-                const found = (event as { found?: boolean }).found;
+                const found: unknown = Reflect.get(event, 'found');
                 const inBest =
                     event.type === 'inBestBlock' ||
                     (event.type === 'txBestBlocksState' && found === true);

@@ -18,7 +18,8 @@ import type {
  * Every fixture below is a shape captured from a running node, not invented. The two
  * transports disagree about how a chain is named — the RPCs return `"KUSAMA-1000"` while
  * decoded events give `{ type: 'Kusama', value: 1000 }` — and a type that assumed one
- * would compile against the other while reading `undefined` at runtime.
+ * would compile against the other while reading `undefined` at runtime. The `to` of
+ * the GET dispatch is the ASCII of `orb/msgs`, our own module id.
  */
 describe('ismp RPC types', () => {
     it('models a request as the RPC actually returns it: wrapped in its variant', () => {
@@ -126,7 +127,7 @@ describe('ismp event types', () => {
     it('reports a GET dispatch as kind Get, with no body and our own module id', () => {
         const dispatched: RequestDispatchedEvent = {
             dest: 'KUSAMA-4009',
-            to: '0x6f72622f6d736773', // "orb/msgs" — ours
+            to: '0x6f72622f6d736773',
             commitment: '0x' + '49'.repeat(32),
             nonce: 3n,
             timeoutTimestamp: 0n,

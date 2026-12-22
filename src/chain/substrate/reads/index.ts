@@ -1,3 +1,4 @@
+/** Substrate reads: blocks, events, and node information. */
 export {
     auraSlot,
     authorFromSlot,

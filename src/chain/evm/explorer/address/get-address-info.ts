@@ -40,8 +40,7 @@ export async function getAddressInfo(
         address,
         isContract,
         balance: balance ?? '0x0',
-        nonce:
-            typeof nonce === 'number' ? nonce : hexToNumber((nonce as unknown as string) ?? '0x0'),
+        nonce: typeof nonce === 'number' ? nonce : hexToNumber(nonce ?? '0x0'),
         codeSize: codeBytes,
         code: isContract ? (codeHex.length > 202 ? `${codeHex.slice(0, 202)}…` : codeHex) : '0x',
         recentLogs,

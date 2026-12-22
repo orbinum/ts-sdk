@@ -2,42 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
     isEip1193ReadMethod,
     isOrbinumEip1193Method,
-    isOrbinumMethod,
     ORBINUM_EIP1193_METHODS,
-    ORBINUM_METHODS,
-} from '../../../src/provider';
+} from '../../../../src/provider';
 
 /**
- * The method allow-lists a wallet dispatches on: only listed methods are answered, only
- * `reads` reach the node, and anything else (unknown names, non-strings, inherited
- * object keys) is refused rather than forwarded.
+ * The EIP-1193 method allow-lists a wallet dispatches on: only listed methods are
+ * answered, only `reads` reach the node, the groups do not overlap, and anything else
+ * (unknown names, non-strings, inherited object keys) is refused rather than forwarded.
  */
-describe('isOrbinumMethod', () => {
-    it('accepts every listed method', () => {
-        for (const method of ORBINUM_METHODS) expect(isOrbinumMethod(method)).toBe(true);
-    });
-
-    it('refuses unknown names, other types and inherited keys', () => {
-        for (const value of [
-            'orbinum_unknown',
-            'eth_accounts',
-            'ORBINUM_ACCOUNTS',
-            ' orbinum_accounts',
-            '',
-            'toString',
-            '__proto__',
-            'constructor',
-            null,
-            undefined,
-            42,
-            {},
-            ['orbinum_accounts'],
-        ]) {
-            expect(isOrbinumMethod(value)).toBe(false);
-        }
-    });
-});
-
 describe('isOrbinumEip1193Method', () => {
     it('accepts every method of every group', () => {
         for (const method of Object.values(ORBINUM_EIP1193_METHODS).flat()) {

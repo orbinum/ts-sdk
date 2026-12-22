@@ -11,6 +11,9 @@ export function readBytes(v: unknown, length?: number): Uint8Array | null {
         if (length !== undefined) return isHexOfLength(v, length) ? fromHex(v) : null;
         return /^0x([0-9a-fA-F]{2})*$/.test(v) ? fromHex(v) : null;
     }
-    const asBytes = (v as { asBytes?: () => Uint8Array } | null)?.asBytes;
+    const asBytes =
+        (typeof v === 'object' || typeof v === 'function') && v !== null && 'asBytes' in v
+            ? v.asBytes
+            : undefined;
     return typeof asBytes === 'function' ? readBytes(asBytes.call(v), length) : null;
 }

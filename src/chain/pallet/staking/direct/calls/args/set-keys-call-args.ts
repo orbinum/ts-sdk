@@ -1,14 +1,14 @@
 import { fromHex, isHexOfLength } from '../../../../../../foundation';
 import type { SessionKeysWithProof } from '../../types';
 
-const SESSION_KEYS_BYTES = 64;
-
 /**
  * `Session.set_keys`: `keys` (an sr25519 Aura key, then an ed25519 GRANDPA key) split
  * into `{ aura, grandpa }`, and the ownership proof, which the runtime checks, so an
  * empty one fails (`InvalidProof`). PAPI takes fixed-size keys as hex and the proof's
  * `Vec<u8>` as bytes.
  */
+const SESSION_KEYS_BYTES = 64;
+
 export function setKeysCallArgs({ keys, proof }: SessionKeysWithProof) {
     if (!isHexOfLength(keys, SESSION_KEYS_BYTES)) {
         throw new Error('setKeys.keys: not 64 bytes of 0x hex (aura ++ grandpa)');

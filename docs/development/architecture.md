@@ -23,6 +23,22 @@ foundation → protocol → chain → provider
   The WASI verifier bundles `protocol` alone, and the rest of `address` brings
   `@polkadot/util-crypto`, which it cannot bundle.
 
+## Source rules
+
+`@orbinum/arch` (`pnpm arch`, part of `pnpm check`) reads every file of `src/` and `tests/`
+and refuses:
+
+- a file without one JSDoc header right after its imports, or with any other comment;
+- more than one exported function or class per file, and a barrel (`index.ts`) that does
+  more than re-export;
+- an import that enters another folder past its barrel, or a layer importing one of the
+  same or a higher rank (`arch.config.json` ranks `foundation`, `protocol`, `chain` and
+  `provider`, as above);
+- an instance built at module scope;
+- a cast without its own `SAFETY:` paragraph in the header, saying what guarantees it;
+- a test outside the folder that mirrors what it tests, or a `vi.mock` of a module that
+  does not exist.
+
 ## Entry points
 
 `tsdown.config.mjs` builds three entries, each as ESM, CommonJS and declarations, with

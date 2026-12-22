@@ -4,9 +4,6 @@ import type { RawRpcV2LeafWindow } from '../types/raw';
 import { InvalidLeafWindowError } from './invalid-leaf-window-error';
 import { LEAF_WINDOW_SIZE } from './leaf-window-size';
 
-const isU32 = (n: unknown): n is number =>
-    Number.isInteger(n) && (n as number) >= 0 && (n as number) < 2 ** 32;
-
 /**
  * `raw`, mapped, once it is shown to answer `window`. The node is not trusted: a wrong leaf can
  * never make a spend steal (the path built from it must fold to the root the chain anchors), but
@@ -16,6 +13,9 @@ const isU32 = (n: unknown): n is number =>
  * (never more than `LEAF_WINDOW_SIZE`); and each is a canonical 48-byte digest. Leaves come back
  * lowercase. Anything off throws `InvalidLeafWindowError`.
  */
+const isU32 = (n: unknown): n is number =>
+    typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < 2 ** 32;
+
 export function parseLeafWindow(raw: RawRpcV2LeafWindow, window: number): RpcV2LeafWindow {
     const fail = (reason: string): never => {
         throw new InvalidLeafWindowError(reason);

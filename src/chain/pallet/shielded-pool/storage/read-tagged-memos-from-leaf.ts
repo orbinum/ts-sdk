@@ -2,14 +2,6 @@ import type { SubstrateClient } from '../../../substrate/client';
 import { assertU32 } from '../calls/validation';
 import { shieldedPoolReads } from './shielded-pool-reads';
 
-const decodeOptionU32 = (raw: unknown, item: string): number | null => {
-    if (raw === undefined || raw === null) return null;
-    const value =
-        typeof raw === 'number' ? raw : typeof raw === 'bigint' ? Number(raw) : Number.NaN;
-    assertU32(value, item);
-    return value;
-};
-
 /**
  * The first leaf inserted under the memo-format rule (`ShieldedPool.TaggedMemosFromLeaf`,
  * an `Option<u32>`), or null when the chain has not recorded one. From it on every memo
@@ -19,6 +11,14 @@ const decodeOptionU32 = (raw: unknown, item: string): number | null => {
  * throws instead (never coerced, as `Number('7')` or `Number(true)` would): a wrong leaf
  * would make a wallet skip notes it owns.
  */
+const decodeOptionU32 = (raw: unknown, item: string): number | null => {
+    if (raw === undefined || raw === null) return null;
+    const value =
+        typeof raw === 'number' ? raw : typeof raw === 'bigint' ? Number(raw) : Number.NaN;
+    assertU32(value, item);
+    return value;
+};
+
 export async function readTaggedMemosFromLeaf(substrate: SubstrateClient): Promise<number | null> {
     let raw: unknown;
     try {

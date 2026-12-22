@@ -1,6 +1,7 @@
 import type { ClaimPermission } from '../types';
 import type { RawBondedPool, RawMember, RawRewardPool } from './raw';
 
+/** The slice of PAPI's untyped API the pool reads use, so a renamed item fails here rather than at every call site. */
 type Enum<T extends string, V = undefined> = { type: T; value: V };
 type Num = bigint | number | string;
 type At = { at: 'best' };
@@ -10,7 +11,6 @@ type StorageMap<K extends unknown[], T> = {
     getEntries(at?: At): Promise<{ keyArgs: K; value: T }[]>;
 };
 
-/** The slice of PAPI's untyped API the pool reads use, so a renamed item fails here rather than at every call site. */
 export type PoolsStorage = {
     query: {
         NominationPools: {

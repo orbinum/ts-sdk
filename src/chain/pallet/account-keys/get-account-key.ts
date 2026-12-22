@@ -2,13 +2,17 @@ import { fromHex } from '../../../foundation';
 import type { SubstrateClient } from '../../substrate/client';
 import { toSs58 } from '../shared';
 
-type RawKey = { type: 'MlDsa44'; value: string | Uint8Array } | undefined;
-
 /**
  * The post-quantum key bound to `account` at the best block (`AccountKeys.Keys`), or
  * null when none is: a classical account still signed by its classical key, or a
  * post-quantum account that carries its key in each signature.
+ *
+ * SAFETY: `substrate.unsafe` is polkadot-api's untyped API, which has no descriptors to
+ * type it; the cast names the shape of the storage (`AccountKeys.Keys`) the runtime's
+ * metadata declares, and an entry the runtime lacks throws when it is read.
  */
+type RawKey = { type: 'MlDsa44'; value: string | Uint8Array } | undefined;
+
 export async function getAccountKey(
     substrate: SubstrateClient,
     account: string

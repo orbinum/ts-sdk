@@ -10,6 +10,11 @@ import {
     timestampArgs,
 } from './pallets';
 
+/**
+ * An extrinsic's raw args under the field names its pallet `section` (e.g.
+ * `shieldedPool`) declares for call `method` (e.g. `shield`); the args as given for a
+ * call not known here, or when there are none.
+ */
 const ethereumArgs = (m: string, get: FieldGet) =>
     m === 'transact' ? { transaction: get(0, 'transaction') } : null;
 
@@ -24,11 +29,6 @@ const BY_PALLET: Record<string, (m: string, get: FieldGet) => Record<string, unk
     evm: evmArgs,
 };
 
-/**
- * An extrinsic's raw args under the field names its pallet `section` (e.g.
- * `shieldedPool`) declares for call `method` (e.g. `shield`); the args as given for a
- * call not known here, or when there are none.
- */
 export function mapExtrinsicArgs(
     section: string,
     method: string,

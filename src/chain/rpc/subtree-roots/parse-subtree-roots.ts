@@ -5,9 +5,6 @@ import type { RawRpcV2SubtreeRoots } from '../types/raw';
 import { InvalidSubtreeRootsError } from './invalid-subtree-roots-error';
 import { MAX_SUBTREE_ROOTS_PER_CALL } from './max-subtree-roots-per-call';
 
-const isU32 = (n: unknown): n is number =>
-    Number.isInteger(n) && (n as number) >= 0 && (n as number) < 2 ** 32;
-
 /**
  * `raw`, mapped, once it is shown to answer `treeId`, `start` and `count`. The node is
  * not trusted: a wrong root can never make a spend steal (the chain verifies the
@@ -19,6 +16,9 @@ const isU32 = (n: unknown): n is number =>
  * root, the anchoring one too, is a canonical 48-byte digest. Anything off
  * throws `InvalidSubtreeRootsError`.
  */
+const isU32 = (n: unknown): n is number =>
+    typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < 2 ** 32;
+
 export function parseSubtreeRoots(
     raw: RawRpcV2SubtreeRoots,
     treeId: number,

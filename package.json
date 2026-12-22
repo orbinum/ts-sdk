@@ -1,6 +1,6 @@
 {
     "name": "@orbinum/ts-sdk",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Official TypeScript SDK for Orbinum — chain access, encoding, post-quantum addresses and payment-proof checks. Custody-free.",
     "author": "Orbinum Technologies",
     "license": "MIT",
@@ -37,9 +37,10 @@
         "test": "vitest run",
         "test:watch": "vitest",
         "lint": "oxlint",
+        "arch": "orbinum-arch",
         "format": "oxfmt \"src/**/*.ts\" \"tests/**/*.ts\" \"wasm/**/*.ts\"",
         "format:check": "oxfmt --check \"src/**/*.ts\" \"tests/**/*.ts\" \"wasm/**/*.ts\"",
-        "check": "npm run typecheck:all && npm run lint && npm run format:check && npm run build && npm run test",
+        "check": "npm run typecheck:all && npm run lint && npm run arch && npm run format:check && npm run build && npm run test",
         "clean": "rm -rf dist node_modules package-lock.json yarn.lock pnpm-lock.yaml",
         "gen:events": "node scripts/gen-event-fields.mjs && oxfmt src/chain/runtime/generated"
     },
@@ -60,6 +61,7 @@
     },
     "homepage": "https://github.com/orbinum/ts-sdk#readme",
     "devDependencies": {
+        "@orbinum/arch": "0.1.1",
         "@polkadot/util-crypto": "14.0.3",
         "@types/node": "26.4.1",
         "@vitest/coverage-v8": "4.1.11",

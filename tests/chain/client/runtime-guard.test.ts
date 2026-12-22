@@ -9,12 +9,12 @@ describe('assertSupportedRuntime', () => {
         await expect(assertSupportedRuntime(node({ specVersion: MIN_SPEC_VERSION }))).resolves.toBe(
             undefined
         );
-        await expect(assertSupportedRuntime(node({ specVersion: 28 }))).resolves.toBe(undefined);
+        await expect(assertSupportedRuntime(node({ specVersion: 29 }))).resolves.toBe(undefined);
     });
 
     it('refuses an older or unreadable runtime version', async () => {
-        await expect(assertSupportedRuntime(node({ specVersion: 26 }))).rejects.toThrow(
-            /spec 26.*spec 27 or later/
+        await expect(assertSupportedRuntime(node({ specVersion: 27 }))).rejects.toThrow(
+            /spec 27.*spec 28 or later/
         );
         await expect(assertSupportedRuntime(node({}))).rejects.toThrow(/Unsupported runtime/);
     });

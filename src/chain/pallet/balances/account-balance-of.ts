@@ -1,26 +1,15 @@
+import { assertU32 } from '../../../protocol/bound/fields/ints';
+import { u128FromNode } from '../shared/answers';
 import type { AccountBalance } from './account-balance';
+import type { RawAccount } from './raw-account';
 
-type Num = bigint | number | string;
-
-/** A `System.Account` value as polkadot-api decodes it through untyped metadata. */
-export type RawAccount = {
-    nonce: number;
-    data: {
-        free: Num;
-        reserved: Num;
-        frozen?: Num;
-        misc_frozen?: Num;
-        fee_frozen?: Num;
-    };
-};
-
-/** `raw` as an `AccountBalance`: older runtimes name the frozen part `misc_frozen`. */
+/** `raw` as an `AccountBalance`, each amount checked to be a u128 and the nonce a u32, so a faulty node is refused rather than shown: older runtimes name the frozen part `misc_frozen`. */
 export function accountBalanceOf({ nonce, data }: RawAccount): AccountBalance {
-    const frozen = data.frozen ?? data.misc_frozen ?? 0;
+    assertU32(nonce, 'balances.nonce');
     return {
-        free: BigInt(data.free),
-        reserved: BigInt(data.reserved),
-        frozen: BigInt(frozen),
+        free: u128FromNode(data.free, 'balances.free'),
+        reserved: u128FromNode(data.reserved, 'balances.reserved'),
+        frozen: u128FromNode(data.frozen ?? data.misc_frozen ?? 0, 'balances.frozen'),
         nonce,
     };
 }

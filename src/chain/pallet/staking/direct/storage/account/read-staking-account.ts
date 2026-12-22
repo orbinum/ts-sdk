@@ -5,6 +5,11 @@ import type { RewardDestination, StakingAccount } from '../../types';
 import { stakingReads } from '../staking-reads';
 import { readIsValidator } from './read-is-validator';
 
+/**
+ * Ledger, payee, nominations, validator prefs and session keys of `stash`. A legacy
+ * `Controller` payee pays the stash (the controller is the stash); the registered
+ * session keys are the concatenation of `{ aura, grandpa }`.
+ */
 const hexOf = (b: string | { asHex(): string }): string => (typeof b === 'string' ? b : b.asHex());
 
 const rewardDestination = (payee: {
@@ -16,11 +21,6 @@ const rewardDestination = (payee: {
     return { type: payee.type };
 };
 
-/**
- * Ledger, payee, nominations, validator prefs and session keys of `stash`. A legacy
- * `Controller` payee pays the stash (the controller is the stash); the registered
- * session keys are the concatenation of `{ aura, grandpa }`.
- */
 export async function readStakingAccount(
     substrate: SubstrateClient,
     account: string

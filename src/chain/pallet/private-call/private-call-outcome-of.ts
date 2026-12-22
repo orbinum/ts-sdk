@@ -9,6 +9,10 @@ import type { PrivateCallOutcome } from './private-call-outcome';
  * private calls: only the event of the caller's own account is its outcome. A reused
  * account may run twice in one block: `extrinsic`, the call's index in its block, keeps
  * only the events that extrinsic emitted.
+ *
+ * SAFETY: `data` is checked to be an object first, and `eventField` only reads it by key or
+ * position, which any object answers (undefined when absent), so an `EventData` read as a
+ * record cannot read out of shape.
  */
 export function privateCallOutcome(
     events: readonly EventRecord[],

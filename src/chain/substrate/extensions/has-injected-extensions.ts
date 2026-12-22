@@ -5,6 +5,6 @@
  * object.
  */
 export function hasInjectedExtensions(): boolean {
-    const host = (globalThis as { window?: { injectedWeb3?: unknown } }).window;
+    const host: { injectedWeb3?: unknown } | undefined = Reflect.get(globalThis, 'window');
     return host !== undefined && host.injectedWeb3 !== undefined;
 }

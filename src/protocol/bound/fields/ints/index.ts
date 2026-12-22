@@ -1,3 +1,6 @@
+/**
+ * The unsigned integer bounds the runtime uses (u32, u64, u128) and the checks that a bigint fits them.
+ */
 export { assertPositiveU128 } from './assert-positive-u128';
 export { assertU128 } from './assert-u128';
 export { assertU32 } from './assert-u32';

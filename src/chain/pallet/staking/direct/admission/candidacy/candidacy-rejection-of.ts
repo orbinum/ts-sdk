@@ -1,15 +1,21 @@
 import type { CandidacyRejection } from './candidacy-rejection';
 import { CANDIDACY_REJECTIONS } from './candidacy-rejections';
 
+/**
+ * The reason inside a `staking.validate` rejection, or null. Reads the code from PAPI's
+ * `{ type: 'Invalid', value: { type: 'Custom', value: n } }` and from a message's
+ * `Custom(n)` / `Custom error: n`.
+ */
 const customCode = (error: unknown): number | null => {
     const seen = new Set<unknown>();
     const walk = (v: unknown): number | null => {
         if (!v || typeof v !== 'object' || seen.has(v)) return null;
         seen.add(v);
-        const o = v as { type?: unknown; value?: unknown } & Record<string, unknown>;
-        if (o.type === 'Custom' && typeof o.value === 'number') return o.value;
+        const type: unknown = Reflect.get(v, 'type');
+        const value: unknown = Reflect.get(v, 'value');
+        if (type === 'Custom' && typeof value === 'number') return value;
         for (const key of ['error', 'value', 'cause']) {
-            const found = walk(o[key]);
+            const found = walk(Reflect.get(v, key));
             if (found !== null) return found;
         }
         return null;
@@ -21,14 +27,8 @@ const customCode = (error: unknown): number | null => {
     return match ? Number(match[1]) : null;
 };
 
-/**
- * The reason inside a `staking.validate` rejection, or null. Reads the code from PAPI's
- * `{ type: 'Invalid', value: { type: 'Custom', value: n } }` and from a message's
- * `Custom(n)` / `Custom error: n`.
- */
 export function candidacyRejection(error: unknown): CandidacyRejection | null {
     const code = customCode(error);
-    return code !== null && code in CANDIDACY_REJECTIONS
-        ? CANDIDACY_REJECTIONS[code as keyof typeof CANDIDACY_REJECTIONS]
-        : null;
+    const byCode: Readonly<Record<number, CandidacyRejection>> = CANDIDACY_REJECTIONS;
+    return code !== null && code in byCode ? (byCode[code] ?? null) : null;
 }

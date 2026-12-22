@@ -35,7 +35,7 @@ export function privateExitRefusal(
         left > 0n &&
         left < state.minJoinBond &&
         state.pendingEntryPoints === 0n &&
-        others < state.minSpendFee;
+        others < state.storagePrice;
     if (left > 0n && left < state.minJoinBond && !sweep) return 'RemainderBelowMinimum';
 
     const released = sweep ? quote.netValue : value;

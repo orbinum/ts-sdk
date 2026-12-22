@@ -1,25 +1,23 @@
 import type { PrivatePoolQuote } from '../types';
 import { privateOwnedValue } from './private-owned-value';
 
+/**
+ * A fee priced in ORB (`fee`, in planck), in shares of the pool's share asset, as the
+ * runtime prices it (`shares_worth`): shares worth at least `fee`, rounded up, and at least
+ * one; more shares below a price of one, since `privateShareValue` caps at pro rata. The
+ * chain's own quote (`ShieldedPoolModule.boundSpendFee`) is already in shares.
+ */
 const ceilDiv = (a: bigint, b: bigint) => (a + b - 1n) / b;
 const maxOf = (a: bigint, b: bigint) => (a > b ? a : b);
 
-/**
- * The smallest fee, in shares, a spend of the pool's share asset pays: shares worth at
- * least `minSpendFee`, rounded up, and at least one (`shares_worth`); more shares below a
- * price of one, since `privateShareValue` caps at pro rata.
- */
-export function privateMinFeeShares(quote: PrivatePoolQuote, minSpendFee: bigint): bigint {
+export function privateMinFeeShares(quote: PrivatePoolQuote, fee: bigint): bigint {
     const { supply, windDown } = quote;
     const owned = privateOwnedValue(quote);
-    const fee = windDown
-        ? ceilDiv(
-              minSpendFee * (supply > 0n ? supply : 1n),
-              windDown.value > 0n ? windDown.value : 1n
-          )
+    const shares = windDown
+        ? ceilDiv(fee * (supply > 0n ? supply : 1n), windDown.value > 0n ? windDown.value : 1n)
         : maxOf(
-              ceilDiv(minSpendFee * (supply + quote.virtualOffset), owned + quote.virtualOffset),
-              owned > 0n ? ceilDiv(minSpendFee * supply, owned) : 0n
+              ceilDiv(fee * (supply + quote.virtualOffset), owned + quote.virtualOffset),
+              owned > 0n ? ceilDiv(fee * supply, owned) : 0n
           );
-    return fee > 1n ? fee : 1n;
+    return shares > 1n ? shares : 1n;
 }

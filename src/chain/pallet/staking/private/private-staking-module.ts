@@ -7,11 +7,13 @@ import { setPrivate } from './calls';
 import { privateEntryRefusal, privateExitRefusalOf } from './checks';
 import {
     readExitUnbondingEras,
+    readMaxEntryWait,
     readMinPrivateEntry,
     readPrivatePool,
     readPrivatePoolOfAsset,
     readPrivatePools,
     readPrivateQuote,
+    readSlashHold,
 } from './storage';
 import type {
     PrivateEntryRefusal,
@@ -24,6 +26,8 @@ import type {
  * Private staking bound to one client: a facade over the reads, the entry and exit
  * checks (`privateEntryRefusal`, `privateExitRefusalOf`) and `setPrivate`.
  * `memberAddress` is the pool's private member, the account a bound spend into it pays.
+ * `slashHold` is the era from which a pool a deferred slash named takes entries again;
+ * `maxEntryWait` the most eras an entry waits before it is refunded.
  */
 export class PrivateStakingModule {
     constructor(private readonly substrate: SubstrateClient) {}
@@ -42,6 +46,14 @@ export class PrivateStakingModule {
 
     minEntry(): Promise<bigint> {
         return readMinPrivateEntry(this.substrate);
+    }
+
+    slashHold(poolId: number): Promise<number | null> {
+        return readSlashHold(this.substrate, poolId);
+    }
+
+    maxEntryWait(): Promise<number> {
+        return readMaxEntryWait(this.substrate);
     }
 
     quote(poolId: number): Promise<PrivatePoolQuote | null> {

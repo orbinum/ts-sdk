@@ -6,11 +6,15 @@ import {
     watchAccountBalance,
 } from '../../../../src/chain/pallet/balances';
 
-/** Tests for the `System.Account` reads: the storage key, its decoding, the HTTP read and the watch. */
+/**
+ * Tests for the `System.Account` reads: the storage key, its decoding, the HTTP read and
+ * the watch.
+ *
+ * `INFO`: what a dev node answered for an account with nonce 2 and 982.999… ORB free.
+ */
 const ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 const ALICE_KEY =
     '0x26aa394eea5630e07c48ae0c9558cef7b99d880ec681799c0cf30e8886371da9de1e86a9a8c739864cf3cc5ec2bea59fd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d';
-/** What a dev node answered for an account with nonce 2 and 982.999… ORB free. */
 const INFO =
     '0x02000000000000000100000000000000cf73a7a99d70db493500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080';
 

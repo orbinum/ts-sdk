@@ -1,8 +1,6 @@
 import type { SubstrateClient } from '../../src/chain/substrate/client';
 import { fakeSubmitSigned } from '../helpers/fake-submit-signed';
 
-type Answer = unknown | ((...args: unknown[]) => unknown);
-
 /**
  * A node answering PAPI's untyped API from tables keyed `Pallet.Item`: `query` values
  * (a value, or a function of the keys) for `getValue`, `entries` for `getEntries`,
@@ -10,7 +8,11 @@ type Answer = unknown | ((...args: unknown[]) => unknown);
  * it, so a test states every read the code makes. Transactions are recorded in `sent`
  * (`Pallet.call` and the args) and finalize `ok`; `signer` has a 32-byte key, so
  * `signerAccount` reads it as the account `signerAddress`.
+ *
+ * `fakeSigner`: a signer whose 32-byte key is account `0x01…01`.
  */
+type Answer = unknown | ((...args: unknown[]) => unknown);
+
 export function fakeNode(tables: {
     query?: Record<string, Answer>;
     entries?: Record<string, Answer>;
@@ -76,5 +78,4 @@ export function fakeNode(tables: {
     return { substrate, sent };
 }
 
-/** A signer whose 32-byte key is account `0x01…01`. */
 export const fakeSigner = { publicKey: new Uint8Array(32).fill(1) } as never;

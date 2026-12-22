@@ -22,7 +22,7 @@ export async function getTokenTransfers(
             .request<RawEvmLog[]>('eth_getLogs', [
                 { fromBlock, toBlock: 'latest', address, topics },
             ])
-            .catch(() => [] as RawEvmLog[]);
+            .catch((): RawEvmLog[] => []);
 
     let logs: RawEvmLog[];
     if (holderAddress) {

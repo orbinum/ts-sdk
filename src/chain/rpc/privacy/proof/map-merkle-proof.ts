@@ -3,12 +3,6 @@ import { isValidLeafIndex, treeIdOf } from '../../../../protocol/forest';
 import { MERKLE_DEPTH } from '../../../../protocol/merkle';
 import type { PrivacyMerkleProof } from '../../types';
 
-const fail = (what: string): never => {
-    throw new Error(`merkle proof: the node returned ${what}`);
-};
-
-const digestHex = (v: unknown, what: string): string => (isCanonicalDigestHex(v) ? v : fail(what));
-
 /**
  * A node's Merkle proof with its fields camelCased, checked first: a real leaf index,
  * the tree it names being that index's tree, depth `MERKLE_DEPTH` with a
@@ -16,23 +10,32 @@ const digestHex = (v: unknown, what: string): string => (isCanonicalDigestHex(v)
  * A malformed answer throws rather than reaching a prover, where it would fail late or
  * name another position.
  */
+const fail = (what: string): never => {
+    throw new Error(`merkle proof: the node returned ${what}`);
+};
+
+const digestHex = (v: unknown, what: string): string => (isCanonicalDigestHex(v) ? v : fail(what));
+
 export function mapMerkleProof(raw: unknown): PrivacyMerkleProof {
     if (!raw || typeof raw !== 'object') return fail('no proof');
-    const r = raw as Record<string, unknown>;
-    const leafIndex = r['leaf_index'];
-    if (!isValidLeafIndex(leafIndex as number)) return fail('an invalid leaf index');
-    const treeId = r['tree_id'];
-    if (treeId !== treeIdOf({ leafIndex: leafIndex as number })) {
-        fail('a tree id that is not the leaf’s');
+    const leafIndex: unknown = Reflect.get(raw, 'leaf_index');
+    if (typeof leafIndex !== 'number' || !isValidLeafIndex(leafIndex)) {
+        return fail('an invalid leaf index');
     }
-    if (r['tree_depth'] !== MERKLE_DEPTH) fail('an unexpected tree depth');
-    const path = r['path'];
-    if (!Array.isArray(path) || path.length !== MERKLE_DEPTH) fail('a path of the wrong length');
+    const treeId: unknown = Reflect.get(raw, 'tree_id');
+    if (typeof treeId !== 'number' || treeId !== treeIdOf({ leafIndex })) {
+        return fail('a tree id that is not the leaf’s');
+    }
+    if (Reflect.get(raw, 'tree_depth') !== MERKLE_DEPTH) fail('an unexpected tree depth');
+    const path: unknown = Reflect.get(raw, 'path');
+    if (!Array.isArray(path) || path.length !== MERKLE_DEPTH) {
+        return fail('a path of the wrong length');
+    }
     return {
-        path: (path as unknown[]).map((s) => digestHex(s, 'a malformed sibling')),
-        leafIndex: leafIndex as number,
+        path: path.map((s: unknown) => digestHex(s, 'a malformed sibling')),
+        leafIndex,
         treeDepth: MERKLE_DEPTH,
-        treeId: treeId as number,
-        root: digestHex(r['root'], 'a malformed root'),
+        treeId,
+        root: digestHex(Reflect.get(raw, 'root'), 'a malformed root'),
     };
 }

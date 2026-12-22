@@ -1,5 +1,6 @@
 import type { RawPrivatePool } from './raw';
 
+/** The storage and constants private staking reads, through PAPI's untyped API. */
 type Num = bigint | number | string;
 type At = { at: 'best' };
 type Value<T> = { getValue(at?: At): Promise<T> };
@@ -8,7 +9,6 @@ type StorageMap<K extends unknown[], T> = {
     getEntries(at?: At): Promise<{ keyArgs: K; value: T }[]>;
 };
 
-/** The storage and constants private staking reads, through PAPI's untyped API. */
 export type PrivateStakingStorage = {
     query: {
         PrivateStaking: {
@@ -25,6 +25,7 @@ export type PrivateStakingStorage = {
             };
             MinEntry: Value<Num>;
             Sweeps: StorageMap<[number], unknown>;
+            SlashHolds: StorageMap<[number], number | undefined>;
         };
         NominationPools: {
             PoolMembers: StorageMap<
@@ -48,6 +49,7 @@ export type PrivateStakingStorage = {
             VirtualOffset(): Promise<Num>;
             MaxQueue(): Promise<number>;
             MaxPages(): Promise<number>;
+            MaxEntryWait(): Promise<number>;
         };
         NominationPools: {
             MaxUnbonding(): Promise<number>;

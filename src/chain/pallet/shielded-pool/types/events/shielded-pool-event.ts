@@ -1,5 +1,11 @@
 import type { AssetRegisteredEvent, AssetUnverifiedEvent, AssetVerifiedEvent } from './assets';
-import type { FeeCreditedEvent, FeesClaimedEvent } from './fees';
+import type {
+    BoundaryFeePaidEvent,
+    FeeCreditedEvent,
+    FeeParametersSetEvent,
+    FeesClaimedEvent,
+    SpendPricePaidEvent,
+} from './fees';
 import type {
     BoundSpentEvent,
     CommitmentsInsertedEvent,
@@ -24,6 +30,9 @@ export type ShieldedPoolEvent =
     | { type: 'AssetUnverified'; data: AssetUnverifiedEvent }
     | { type: 'FeeCredited'; data: FeeCreditedEvent }
     | { type: 'FeesClaimed'; data: FeesClaimedEvent }
+    | { type: 'SpendPricePaid'; data: SpendPricePaidEvent }
+    | { type: 'BoundaryFeePaid'; data: BoundaryFeePaidEvent }
+    | { type: 'FeeParametersSet'; data: FeeParametersSetEvent }
     | { type: 'BoundSpent'; data: BoundSpentEvent }
     | { type: 'NoteMinted'; data: NoteMintedEvent }
     | { type: 'LegacyPoolClosed'; data: LegacyPoolClosedEvent }

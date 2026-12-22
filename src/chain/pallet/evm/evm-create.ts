@@ -11,7 +11,8 @@ import { evmGasArgs } from './evm-gas-args';
  * Deploys a contract from `source` through a signed extrinsic (`EVM.create`): `init` is
  * its creation bytecode. Signed for `source`'s account like `evmCall`, so a post-quantum
  * key deploys as that address; the contract's address follows from `source` and its EVM
- * nonce, and `EVM.Created` names it.
+ * nonce, and `EVM.Created` names it. A deploy that reverts comes
+ * back not ok, its error `EVM.CreatedFailed`.
  */
 export function evmCreate(
     substrate: SubstrateClient,

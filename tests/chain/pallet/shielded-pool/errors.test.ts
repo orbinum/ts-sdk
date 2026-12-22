@@ -106,6 +106,8 @@ describe('palletErrorKind', () => {
         ['InvalidPublicInputs', 'proof'],
         ['UnsupportedStatementVersion', 'proof'],
         ['PoolResetting', 'paused'],
+        ['SpendPriceUnpaid', 'paused'],
+        ['PoolInsolvent', 'paused'],
         ['AssetNotVerified', 'asset'],
         ['AssetNotSupported', 'asset'],
         ['InvalidMemoSize', 'shape'],
@@ -262,6 +264,10 @@ describe('KNOWN_PALLET_ERRORS', () => {
             'AssetManagedByPallet',
             'InvalidBoundAction',
             'PoolResetting',
+            'InvalidFeeParameters',
+            'AmountBelowBoundaryFee',
+            'SpendPriceUnpaid',
+            'PoolInsolvent',
         ];
         const other = [
             'NullifierAlreadySpent',

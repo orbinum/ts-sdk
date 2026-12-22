@@ -16,7 +16,7 @@ of `@orbinum/ts-sdk` fails without them, whatever you use from it. The
   service worker, React Native, Node and Cloudflare Workers all run it.
 - The peers `polkadot-api` and `@polkadot/util-crypto` for the root and `/browser`
   entries.
-- A node on runtime spec 27 or later: `OrbinumClient.connect` refuses an older one
+- A node on runtime spec 28 or later: `OrbinumClient.connect` refuses an older one
   (`MIN_SPEC_VERSION`).
 
 ## Entry points

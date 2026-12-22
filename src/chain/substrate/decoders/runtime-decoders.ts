@@ -5,11 +5,6 @@ import type { ExtrinsicDecoder } from './extrinsic-decoder';
 import { retryable } from './retryable';
 import { Runtime } from './runtime';
 
-const SPEC_CACHE_LIMIT = 4096;
-const RUNTIME_CACHE_LIMIT = 16;
-
-type Rpc = <T>(method: string, params: unknown[]) => Promise<T>;
-
 /**
  * SCALE decoders built from a runtime's metadata, cached per runtime. A block must be
  * decoded with the metadata of the runtime it executed under: a call or event whose
@@ -20,6 +15,11 @@ type Rpc = <T>(method: string, params: unknown[]) => Promise<T>;
  * 4096), and at most 16 runtimes stay decoded, the oldest dropped past that, so a node
  * claiming one runtime per block cannot grow this without bound.
  */
+const SPEC_CACHE_LIMIT = 4096;
+const RUNTIME_CACHE_LIMIT = 16;
+
+type Rpc = <T>(method: string, params: unknown[]) => Promise<T>;
+
 export class RuntimeDecoders {
     private _connected: Promise<Runtime> | null = null;
     private readonly _bySpec = new Map<number, Promise<Runtime>>();
@@ -61,7 +61,7 @@ export class RuntimeDecoders {
             }
             runtime = retryable(
                 this.rpc<string>('state_getMetadata', [blockHash]).then(
-                    (hex) => new Runtime(fromHex(hex as `0x${string}`))
+                    (hex) => new Runtime(fromHex(hex))
                 ),
                 () => this._bySpec.delete(spec)
             );

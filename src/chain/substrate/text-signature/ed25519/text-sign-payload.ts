@@ -10,6 +10,13 @@ import { assertExpectedGenesis, signingPayload } from '../payload';
 import { summaryLines } from '../summary';
 import type { SignEd25519 } from './sign-ed25519';
 
+/**
+ * The pjs `signPayload` of an ed25519 account: renders the text with call names from
+ * `metadata` (the runtime the transaction is built against), signs it, and returns the
+ * tagged `OrbinumSignature`: `0x04` for a signature over the `<Bytes>`-wrapped text,
+ * `0x03` for the bare text. Given `expectedGenesis`, a transaction for another chain
+ * is refused before signing.
+ */
 const SIGNATURE_BYTES = 64;
 
 const tagFor = (sig: Uint8Array, text: Uint8Array, publicKey: Uint8Array): number | null => {
@@ -18,13 +25,6 @@ const tagFor = (sig: Uint8Array, text: Uint8Array, publicKey: Uint8Array): numbe
     return null;
 };
 
-/**
- * The pjs `signPayload` of an ed25519 account: renders the text with call names from
- * `metadata` (the runtime the transaction is built against), signs it, and returns the
- * tagged `OrbinumSignature`: `0x04` for a signature over the `<Bytes>`-wrapped text,
- * `0x03` for the bare text. Given `expectedGenesis`, a transaction for another chain
- * is refused before signing.
- */
 export function textSignPayload(
     metadata: string,
     publicKey: Uint8Array,

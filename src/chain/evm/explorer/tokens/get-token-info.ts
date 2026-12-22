@@ -2,7 +2,7 @@ import type { EvmClient } from '../../client';
 import { decodeAbiString, decodeAbiUint, ERC_SELECTORS } from '../../erc';
 import type { TokenInfo } from '../types';
 
-/** ERC-20 metadata of a token contract read with ABI calls; null when the address does not look like one. */
+/** ERC-20 metadata of a token contract read with ABI calls, its decimals 18 when it declares none or more than an ERC-20's `uint8` holds; null when the address does not look like one. */
 export async function getTokenInfo(
     evm: Pick<EvmClient, 'batchRequest'>,
     address: string
@@ -21,6 +21,7 @@ export async function getTokenInfo(
         ])
         .catch(() => [null, null, null, null]);
 
+    const declared = decimals ? decodeAbiUint(decimals) : 18n;
     const isErc20 = !!(totalSupply && totalSupply !== '0x' && symbol && decimals);
     if (!isErc20 && !name && !symbol) return null;
 
@@ -28,7 +29,7 @@ export async function getTokenInfo(
         address: addr,
         name: decodeAbiString(name),
         symbol: decodeAbiString(symbol),
-        decimals: decimals ? Number(decodeAbiUint(decimals)) : 18,
+        decimals: declared <= 255n ? Number(declared) : 18,
         totalSupply: totalSupply ?? '0x0',
         isErc20,
     };

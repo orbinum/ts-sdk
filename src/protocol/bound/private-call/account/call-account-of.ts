@@ -1,5 +1,5 @@
 import { fromHex, toHex } from '../../../../foundation/encoding';
-import { assertCallDigest } from '../check/assert-call-digest';
+import { assertCallDigest } from '../check';
 
 /**
  * The keyless call account of `call`, a 48-byte call digest: its first 20 bytes, as a

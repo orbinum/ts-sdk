@@ -22,7 +22,6 @@ export {
     PRIVATE_CALL_MAX_STEPS,
     privateCallGasLimit,
     privateCallIntrinsicGas,
-    privateCallMinFee,
 } from './bound';
 export type {
     BoundAction,

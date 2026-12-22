@@ -4,7 +4,13 @@
  * chain carry the Rust (snake_case) names; map them.
  */
 export type { AssetRegisteredEvent, AssetUnverifiedEvent, AssetVerifiedEvent } from './assets';
-export type { FeeCreditedEvent, FeesClaimedEvent } from './fees';
+export type {
+    BoundaryFeePaidEvent,
+    FeeCreditedEvent,
+    FeeParametersSetEvent,
+    FeesClaimedEvent,
+    SpendPricePaidEvent,
+} from './fees';
 export type {
     BoundSpentEvent,
     CommitmentsInsertedEvent,

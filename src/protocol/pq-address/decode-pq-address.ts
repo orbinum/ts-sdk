@@ -4,6 +4,10 @@ import { PQ_ADDRESS_HRP, PQ_ADDRESS_VERSION } from './pq-address-constants';
 /**
  * The 32-byte bundle hash an `orbpq1` address encodes, or null: not bech32m (plain
  * bech32 and mixed case included), another prefix, another version, or another length.
+ *
+ * SAFETY: `address` is cast to the `prefix1data` template type `bech32m.decode` asks for
+ * without being checked for a separator: `decode` checks it itself and throws on a string
+ * without one, which the `catch` turns into null.
  */
 export function decodePqAddress(address: string): Uint8Array | null {
     if (typeof address !== 'string' || address.length > 90) return null;

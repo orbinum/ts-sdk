@@ -3,9 +3,9 @@ import type { PoolSummary } from '../../types';
 import type { RawBondedPool } from '../raw';
 import { toPoolCommission } from './to-pool-commission';
 
+/** A stored pool and its metadata as a `PoolSummary`; metadata that is not UTF-8 reads with U+FFFD rather than failing. */
 const utf8 = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
 
-/** A stored pool and its metadata as a `PoolSummary`; metadata that is not UTF-8 reads with U+FFFD rather than failing. */
 export function toPoolSummary(id: number, raw: RawBondedPool, metadata: Uint8Array): PoolSummary {
     return {
         id,

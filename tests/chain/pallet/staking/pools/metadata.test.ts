@@ -15,6 +15,7 @@ import {
 /**
  * Tests for pool metadata: a name and one link, all ASCII, isPoolName, isPoolUrl,
  * poolProfileRefusal, reading metadata back, normalizePoolUrl and isPunycodeUrl.
+ * `isPoolName` refuses `Pаypal`, whose second letter is a Cyrillic а.
  */
 const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
 const bytes = (s: string) => new TextEncoder().encode(s);
@@ -49,7 +50,7 @@ describe('isPoolName', () => {
         for (const bad of [
             'Orbinum 🌊',
             'Señor Pool',
-            'Pаypal', // Cyrillic a
+            'Pаypal',
             'Pool-7',
             'Pool_7',
             'Pool.',

@@ -5,6 +5,10 @@ import {
 } from '../../../../src/chain/pallet/shielded-pool/calls/index';
 import { taggedMemo } from '../../../helpers/memo';
 
+/**
+ * Tests for the shielded pool's parameter checks, `assertClaimFeesParams` and
+ * `assertShieldParams`: what each accepts across its valid range and what it refuses.
+ */
 describe('assertClaimFeesParams', () => {
     it('accepts the full valid range', () => {
         for (const params of [

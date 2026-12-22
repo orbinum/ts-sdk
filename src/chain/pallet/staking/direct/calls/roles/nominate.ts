@@ -21,10 +21,11 @@ export async function nominate(
 ): Promise<TxResult> {
     const args = nominateCallArgs(targets);
     const who = signerAccount(signer);
+    const none: string[] = [];
     const [missing, blocked, current] = await Promise.all([
         readNonCandidates(substrate, args.targets),
         readBlockedTargets(substrate, args.targets),
-        who ? readNominationTargets(substrate, who) : ([] as string[]),
+        who ? readNominationTargets(substrate, who) : none,
     ]);
     const notValidating = missing.filter((t) => !current.includes(t));
     if (notValidating.length) {

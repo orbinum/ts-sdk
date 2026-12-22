@@ -1,8 +1,8 @@
 import type { RawVerificationStats } from '../types';
 
+/** The `ZkVerifier` storage this client reads, through PAPI's untyped API. */
 type At = { at: 'best' };
 
-/** The `ZkVerifier` storage this client reads, through PAPI's untyped API. */
 export type ZkVerifierStorage = {
     query: {
         ZkVerifier: {

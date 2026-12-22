@@ -23,9 +23,9 @@ export async function refuseUnbondBelowRole(
     if (active === undefined || value >= active) return;
     const left = active - value;
     const role = account.nominations
-        ? { name: 'nominator', min: min.nominator }
+        ? { name: 'nominator' as const, min: min.nominator }
         : account.validatorPrefs
-          ? { name: 'validator', min: min.validator }
+          ? { name: 'validator' as const, min: min.validator }
           : null;
     if (role && left < role.min) {
         throw new ProtocolRefusal(
@@ -33,7 +33,7 @@ export async function refuseUnbondBelowRole(
             'RemainderBelowRoleMinimum',
             `unbond.value: would leave ${left} planck bonded, below the ${role.name} ` +
                 `minimum of ${role.min}; unbond everything (it stops staking) or chill first`,
-            { left, role: role.name as 'nominator' | 'validator', minimum: role.min }
+            { left, role: role.name, minimum: role.min }
         );
     }
 }

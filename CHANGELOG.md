@@ -5,6 +5,76 @@ All notable changes to `@orbinum/ts-sdk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-22
+
+### Changed
+
+- **Runtime spec 28 or later** (`MIN_SPEC_VERSION`): a spend is priced by the runtime, so the
+  SDK reads its fees from the chain instead of a fixed floor.
+- **Spend fees are quoted by the chain**, at the current fee multiplier:
+  `ShieldedPoolModule.transferFee`, `unshieldFee`, `boundSpendFee` (with the gas a private
+  call routes), `storagePrice` and `feeParameters`. A spend pays what a signed extrinsic of
+  its length and weight pays, plus the weight of the state it stores; the multiplier can
+  move before inclusion, so a wallet adds a margin, which tips the block author.
+- **The boundary fee** (`boundaryFee`, `boundaryFeeOf`): 0.25 % of the value crossing the
+  pool, rounded up, capped by governance (`FeeParameters.boundaryFeeCap`), split 80/20
+  between the treasury and the era's reward pool. A shield pays it on top; an unshield's
+  recipient, a private call and a validator collecting its fees receive the amount less it.
+- **`privateSharesFor`** matches the runtime's entry price: the offset price, never below
+  pro rata, so below a share price of one (after a slash) it estimates the pro-rata count.
+- **`MessageFeeUpdated`** carries the ISMP charge as weights (`weight`, `byteWeight`), priced
+  at the current fee multiplier.
+- **`@orbinum/arch` checks the sources** (`pnpm arch`, in `pnpm check`): one header per file
+  right after its imports, every cast with a `SAFETY:` note, no instance built at module scope,
+  imports through each folder's barrel, and the layers ranked in `arch.config.json`.
+
+### Added
+
+- Events `SpendPricePaid`, `BoundaryFeePaid` and `FeeParametersSet`; error kinds for
+  `SpendPriceUnpaid` and `PoolInsolvent` (`paused`).
+- **Slash holds in private staking**: `PrivateStakingModule.slashHold(poolId)` (the era a hold
+  on the pool's entries ends, or `null`) and `maxEntryWait()` (the eras an entry may wait
+  unsettled before it is refunded); the `SlashPending` entry refusal, checked after
+  `NotPrivate`; the `EntriesHeld` event.
+- `OrbinumClientProvider` takes `expectedGenesis`; without it, it pins the genesis its first
+  connection finds, so a reconnect to a node serving another chain is refused.
+
+### Security
+
+- **Node answers are range-checked**: fee quotes, the fee schedule and account balances must
+  be `u128` amounts (a boundary fee at most 100 % and never above its amount, a nonce a
+  `u32`), refused rather than shown or signed against.
+- **A reverted `EVM.call` or `EVM.create` is not ok**: its `TxResult` carries
+  `EVM.ExecutedFailed` or `EVM.CreatedFailed`, though the extrinsic dispatched.
+- **`signTransactionText` signs only for its chain**: given `expectedGenesis`, or through
+  `genesisGuarded`, a transaction text whose `chain:` line names another genesis is refused.
+- **Stricter call arguments**: pool ids, asset ids and memo lengths are `u32`, amounts `u128`
+  (`slashHold`, `transferKeepAlive`, the fee reads, `boundaryFeeOf`), ML-DSA keys and
+  signatures must be bytes.
+- **Stricter dapp-facing guards**: `eth_sendTransaction` refuses `gasPrice` beside the EIP-1559
+  caps, a priority fee above its cap, and a `nonce` or `gas` past 64 bits, and takes `to: null`
+  as a deploy; `wallet_requestPermissions` refuses caveats; `eth_signTypedData_v4` takes
+  exactly two params, a `primaryType` among its own `types`, and no `__proto__`,
+  `constructor` or `prototype` type; signed text must be well-formed, with no bidirectional
+  override or control character but tab and line breaks.
+- **Discovery**: an EIP-6963 announcement is copied before it is checked, its icon must be a
+  `data:image/` URI and its fields bounded; `window.orbinum.ethereum` is used only when it is
+  a provider; a `timeoutMs` a timer cannot honour throws.
+- **Foundation**: `formatBalance` renders zero and `formatAmountPlain` throws for decimals
+  outside 0 to 255 (`getTokenInfo` takes 18 for a token declaring more); SS58 readers refuse
+  hex; `hexToBigint` takes at most 256 bits; `isImplicitEvmAccount` requires hex;
+  `verifyPath` answers false for a sparse path; `checkPqPaymentProof` throws a `TypeError`
+  for a recipient or expectation wired wrong.
+
+### Removed
+
+- `MIN_SPEND_FEE`, `spendFeeFloor`, `privateCallMinFee`, `ShieldedPoolModule.minSpendFee`:
+  the runtime no longer has a fixed spend fee.
+- `ISMP_TREASURY_ACCOUNT` (`orb/ismp`): ISMP charges go to the treasury and the era's reward
+  pool like any fee.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added

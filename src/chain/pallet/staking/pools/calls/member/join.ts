@@ -9,6 +9,11 @@ import { readMinJoinBond } from '../../storage';
 import { joinCallArgs } from '../args';
 import { submitPoolsCall } from '../submit-pools-call';
 
+/**
+ * Joins pool `id` with `amount`; an account is in one pool at most. Refused before
+ * signing below `MinJoinBond`, or when the signer stakes directly: the chain keeps the
+ * two apart (`Restricted`), after the fee.
+ */
 const refuseJoin = async (
     substrate: SubstrateClient,
     amount: bigint,
@@ -36,11 +41,6 @@ const refuseJoin = async (
     }
 };
 
-/**
- * Joins pool `id` with `amount`; an account is in one pool at most. Refused before
- * signing below `MinJoinBond`, or when the signer stakes directly: the chain keeps the
- * two apart (`Restricted`), after the fee.
- */
 export function join(
     substrate: SubstrateClient,
     amount: bigint,

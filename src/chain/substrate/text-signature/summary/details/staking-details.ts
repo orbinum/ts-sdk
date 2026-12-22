@@ -4,6 +4,14 @@ import type { Line } from '../fields';
 import { formatOrb, formatPercent } from '../format';
 import { compactLength, SCALE_SIZE } from '../scale';
 
+/**
+ * What the staking calls bond, pay to and back: the compact amount and the
+ * `RewardDestination` of `bond` (null for a variant the runtime does not decode), the
+ * amount of `bond_extra`/`unbond`/`rebond`, every `nominate` target and `kick`ed
+ * nominator, the `validate` prefs (compact `Perbill`, then `blocked`), and the
+ * validator, era and page of a payout. `chill` and `withdraw_unbonded` have nothing to
+ * show. Null for any other call.
+ */
 const { ACCOUNT_ID, U32 } = SCALE_SIZE;
 
 const rewardsTo = (bytes: Uint8Array): string | null => {
@@ -23,14 +31,6 @@ const rewardsTo = (bytes: Uint8Array): string | null => {
     }
 };
 
-/**
- * What the staking calls bond, pay to and back: the compact amount and the
- * `RewardDestination` of `bond` (null for a variant the runtime does not decode), the
- * amount of `bond_extra`/`unbond`/`rebond`, every `nominate` target and `kick`ed
- * nominator, the `validate` prefs (compact `Perbill`, then `blocked`), and the
- * validator, era and page of a payout. `chill` and `withdraw_unbonded` have nothing to
- * show. Null for any other call.
- */
 export function stakingDetails(args: Uint8Array, fn: string): Line[] | null {
     const amount = (): Line => ['amount', formatOrb(compactBn.dec(args))];
     switch (fn) {

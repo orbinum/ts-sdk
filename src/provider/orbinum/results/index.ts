@@ -1,3 +1,4 @@
+/** What `window.orbinum`'s methods resolve with: accounts, chain info, permissions, signatures and receipts. */
 export type { OrbinumAccount } from './orbinum-account';
 export type { OrbinumChainInfo } from './orbinum-chain-info';
 export type { OrbinumConnection } from './orbinum-connection';

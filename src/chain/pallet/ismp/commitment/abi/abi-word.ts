@@ -1,10 +1,10 @@
-const WORD_LIMIT = 1n << 256n;
-
 /**
  * An ABI word: 32 bytes, big-endian, left-padded. A value outside `[0, 2^256)`, or a
  * number that is not a safe non-negative integer, throws: wrapping it would hash a
  * different request than the one given.
  */
+const WORD_LIMIT = 1n << 256n;
+
 export function abiWord(value: bigint | number): Uint8Array {
     if (typeof value === 'number' && !(Number.isSafeInteger(value) && value >= 0))
         throw new RangeError('abiWord: not a non-negative safe integer');

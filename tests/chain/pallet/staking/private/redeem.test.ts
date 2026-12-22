@@ -30,7 +30,7 @@ const state = (over: Partial<PrivateExitState> = {}): PrivateExitState => ({
     nominating: true,
     minJoinBond: ORB,
     minNominatorBond: 100n * ORB,
-    minSpendFee: ORB / 100n,
+    storagePrice: ORB / 100n,
     unbondingEras: [],
     maxUnbonding: 8,
     unlockEra: 12,
@@ -61,7 +61,7 @@ describe('privateExitRefusal', () => {
     it('keeps the join minimum unless what else is left is dust', () => {
         const shares = (1095n * ORB * 101n) / (111n * 10n);
         expect(privateExitRefusal(state(), shares, 0n, 0n)).toBe('RemainderBelowMinimum');
-        const dust = state({ minSpendFee: 10n * ORB });
+        const dust = state({ storagePrice: 10n * ORB });
         expect(privateExitRefusal(dust, shares, 0n, 0n)).toBeNull();
         expect(privateExitRefusal({ ...dust, pendingEntryPoints: 1n }, shares, 0n, 0n)).toBe(
             'RemainderBelowMinimum'

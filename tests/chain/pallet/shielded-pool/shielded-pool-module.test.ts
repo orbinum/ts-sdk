@@ -182,19 +182,30 @@ describe('ShieldedPoolModule.claimFees', () => {
 const ALICE_SS58 = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 const ALICE_HEX = '0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d';
 
-function readsClient(pending: unknown, minSpendFee: unknown = 1_000_000_000_000_000n) {
+function readsClient(pending: unknown) {
     const getValue = vi.fn().mockResolvedValue(pending);
-    const MinSpendFee = vi.fn().mockResolvedValue(minSpendFee);
+    const api = {
+        fee_parameters: vi.fn().mockResolvedValue({
+            storage_weight: 12_800_000_000n,
+            boundary_fee: 2_500,
+            boundary_fee_cap: 10n ** 21n,
+        }),
+        storage_price: vi.fn().mockResolvedValue(640_000_000_000_000n),
+        transfer_fee: vi.fn().mockResolvedValue(3_000n),
+        unshield_fee: vi.fn().mockResolvedValue(undefined),
+        bound_spend_fee: vi.fn().mockResolvedValue('7000'),
+        boundary_fee: vi.fn().mockResolvedValue(25n),
+    };
     const client = {
         request: vi.fn(),
         trackTx: <T>(p: Promise<T>) => p,
         submitSigned: fakeSubmitSigned,
         unsafe: {
             query: { ShieldedPool: { PendingFees: { getValue } } },
-            constants: { ShieldedPool: { MinSpendFee } },
+            apis: { ShieldedPoolRuntimeApi: api },
         },
     } as unknown as SubstrateClient;
-    return { client, getValue, MinSpendFee };
+    return { client, getValue, api };
 }
 
 describe('ShieldedPoolModule.pendingFees', () => {
@@ -231,11 +242,48 @@ describe('ShieldedPoolModule.pendingFees', () => {
     });
 });
 
-describe('ShieldedPoolModule.minSpendFee', () => {
-    it('reads the MinSpendFee constant as a bigint', async () => {
-        const { client, MinSpendFee } = readsClient(0n, 1_000_000_000_000_000n);
-        expect(await new ShieldedPoolModule(client).minSpendFee()).toBe(1_000_000_000_000_000n);
-        expect(MinSpendFee).toHaveBeenCalledOnce();
+describe('ShieldedPoolModule fee quotes', () => {
+    const best = { at: 'best' };
+
+    it('reads the fee schedule', async () => {
+        const { client } = readsClient(0n);
+        expect(await new ShieldedPoolModule(client).feeParameters()).toEqual({
+            storageWeight: 12_800_000_000n,
+            boundaryFee: 2_500,
+            boundaryFeeCap: 10n ** 21n,
+        });
+    });
+
+    it('reads what a kilobyte of storage costs now', async () => {
+        const { client } = readsClient(0n);
+        expect(await new ShieldedPoolModule(client).storagePrice()).toBe(640_000_000_000_000n);
+    });
+
+    it('asks the chain for each quote, null for what it would refuse', async () => {
+        const { client, api } = readsClient(0n);
+        const pool = new ShieldedPoolModule(client);
+        expect(await pool.transferFee(0, [101, 1317])).toBe(3_000n);
+        expect(api.transfer_fee).toHaveBeenCalledWith(0, [101, 1317], best);
+        expect(await pool.unshieldFee(0)).toBeNull();
+        expect(api.unshield_fee).toHaveBeenCalledWith(0, undefined, best);
+        const action = new Uint8Array([1, 2, 3]);
+        expect(await pool.boundSpendFee(0, action, 101)).toBe(7_000n);
+        expect(api.bound_spend_fee).toHaveBeenCalledWith(0, 101, action, best);
+        expect(await pool.boundaryFee(0, 10_000n)).toBe(25n);
+        expect(api.boundary_fee).toHaveBeenCalledWith(0, 10_000n, best);
+    });
+
+    it('refuses a bad asset, memo length or amount before asking', async () => {
+        const { client, api } = readsClient(0n);
+        const pool = new ShieldedPoolModule(client);
+        await expect(pool.transferFee(2 ** 32, [1])).rejects.toThrow('asset');
+        await expect(pool.transferFee(0, [-1])).rejects.toThrow('memoLens');
+        await expect(pool.transferFee(0, Array(9).fill(1))).rejects.toThrow('memoLens');
+        await expect(pool.unshieldFee(0, 1.5)).rejects.toThrow('changeMemoLen');
+        await expect(pool.boundaryFee(0, -1n)).rejects.toThrow('amount');
+        await expect(pool.boundaryFee(0, 2n ** 128n)).rejects.toThrow('amount');
+        expect(api.transfer_fee).not.toHaveBeenCalled();
+        expect(api.boundary_fee).not.toHaveBeenCalled();
     });
 });
 

@@ -2,6 +2,7 @@ import { accountIdHexToSs58 } from '../../../../../foundation';
 import { assertU32, palletSubAccountId } from '../../../shared';
 import { POOLS_PALLET_ID } from './pools-pallet-id';
 
+/** Pool `poolId`'s bonded and reward accounts, in SS58. */
 const seed = (type: 0 | 1, poolId: number) => {
     assertU32(poolId, 'pools.poolId');
     const bytes = new Uint8Array(5);
@@ -10,7 +11,6 @@ const seed = (type: 0 | 1, poolId: number) => {
     return bytes;
 };
 
-/** Pool `poolId`'s bonded and reward accounts, in SS58. */
 export function poolAccounts(
     poolId: number,
     palletId: string | Uint8Array = POOLS_PALLET_ID

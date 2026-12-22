@@ -20,6 +20,6 @@ export async function getLatestBlocks(
                 params: [`0x${n.toString(16)}`, false],
             }))
         )
-        .catch(() => nums.map(() => null) as (RawEvmBlock | null)[]);
+        .catch((): (RawEvmBlock | null)[] => nums.map(() => null));
     return results.filter((b): b is RawEvmBlock => b !== null && !!b.hash).map(parseBlock);
 }

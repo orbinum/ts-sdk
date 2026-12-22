@@ -1,3 +1,7 @@
+/**
+ * The shielded pool events of notes: shielded, unshielded, minted, bound spends,
+ * nullifiers spent and commitments inserted.
+ */
 export type { BoundSpentEvent } from './bound-spent-event';
 export type { CommitmentsInsertedEvent } from './commitments-inserted-event';
 export type { NoteMintedEvent } from './note-minted-event';

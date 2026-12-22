@@ -11,10 +11,6 @@ import { poolsDetails } from './pools-details';
 import { shieldTextLines } from './shield-text-lines';
 import { stakingDetails } from './staking-details';
 
-const { ARGS, ACCOUNT_ID, U32, U128 } = SCALE_SIZE;
-
-const yesNo = (flag: boolean) => (flag ? 'yes' : 'no');
-
 /**
  * The lines of a call a text signature may authorise, or null for any other call (as
  * the runtime's `summary::details`): transfers (an `AccountId32` then a compact
@@ -30,6 +26,10 @@ const yesNo = (flag: boolean) => (flag ? 'yes' : 'no');
  * `AccountKeys.lock_classical`, what it costs; and calls with nothing to show
  * (`Session.purge_keys`, `ValidatorSet.deregister_validator`).
  */
+const { ARGS, ACCOUNT_ID, U32, U128 } = SCALE_SIZE;
+
+const yesNo = (flag: boolean) => (flag ? 'yes' : 'no');
+
 export function callDetails(call: Uint8Array, { pallet, call: fn }: CallName): Line[] | null {
     const args = call.slice(ARGS);
     const recipient = (): Line => ['to', accountText(args)];

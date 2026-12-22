@@ -4,14 +4,14 @@ import { concatBytes } from '@noble/hashes/utils.js';
 import { toHex } from '../../../../foundation';
 import { eip191Message } from '../message';
 
-const SIGNATURE_BYTES = 65;
-const EVM_ADDRESS = /^0x[0-9a-fA-F]{40}$/;
-
 /**
  * `r ‖ s ‖ v` (v 0/1 or 27/28) as the runtime takes it, `v` the raw recovery id, if it
  * recovers `evmAddress` from `message`; null otherwise. A high `s` is refused, as the
  * runtime refuses it.
  */
+const SIGNATURE_BYTES = 65;
+const EVM_ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+
 export function recoverEip191(
     signature: Uint8Array,
     message: Uint8Array,

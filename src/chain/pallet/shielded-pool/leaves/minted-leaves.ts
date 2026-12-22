@@ -4,7 +4,13 @@ import { digestHex, integerOf } from '../../shared';
 import { leafIndexOf } from './leaf-index-of';
 import type { MintedLeaf } from './minted-leaf';
 
-/** Every note the shielded-pool events mint (`NoteMinted`); a malformed one is skipped. */
+/**
+ * Every note the shielded-pool events mint (`NoteMinted`); a malformed one is skipped.
+ *
+ * SAFETY: `data` is checked to be an object first, and `mapEventData` only reads it by key
+ * or position, which any object answers (undefined when absent), so an `EventData` read as
+ * a record cannot read out of shape.
+ */
 export function mintedLeaves(events: readonly EventRecord[]): MintedLeaf[] {
     const minted: MintedLeaf[] = [];
     for (const record of events) {

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { encodeAddress } from '@polkadot/util-crypto';
 import {
-    ISMP_TREASURY_ACCOUNT,
     ORBINUM_PALLET_IDS,
     SHIELDED_POOL_ACCOUNT,
     palletAccountId,
@@ -19,7 +18,6 @@ const modl = (id: string) => {
 describe('pallet accounts', () => {
     it('are modl ‖ PalletId, zero-padded', () => {
         expect(SHIELDED_POOL_ACCOUNT).toBe(modl('shld/pol'));
-        expect(ISMP_TREASURY_ACCOUNT).toBe(modl('orb/ismp'));
         expect(palletAccountId('orb/feep')).toMatch(/^0x6d6f646c6f72622f66656570(00){20}$/);
     });
 

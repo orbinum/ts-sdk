@@ -1,8 +1,6 @@
 import { fromHex, toHex } from '../../../foundation';
 import type { TxResult } from '../../client/types';
 
-const MAGIC = Uint8Array.of(0x6f, 0x72, 0x62, 0x76);
-
 /**
  * The Ethereum transaction hash the node's RPC gives an included `EVM.call` or `EVM.create`
  * (`evmCall`, `evmCreate`): `"orbv" ‖ block number ‖ extrinsic index ‖ extrinsic hash[..20]`,
@@ -10,6 +8,8 @@ const MAGIC = Uint8Array.of(0x6f, 0x72, 0x62, 0x76);
  * `eth_getLogs` answer for it as for any transaction, so a dapp waits on it as on one. Null
  * when the result does not say where the extrinsic landed.
  */
+const MAGIC = Uint8Array.of(0x6f, 0x72, 0x62, 0x76);
+
 export function virtualEvmTxHash(
     result: Pick<TxResult, 'txHash' | 'blockNumber' | 'blockIndex'>
 ): string | null {

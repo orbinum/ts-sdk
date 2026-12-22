@@ -1,7 +1,3 @@
-const HEX = /^[0-9a-f]*$/i;
-const MAX_BYTES = 1024;
-const HIDDEN = /[\p{Cc}\p{Cf}]/gu;
-
 /**
  * An ABI-encoded `string` return value, read at the offset its head word gives; empty
  * on malformed data, invalid UTF-8 or more than `maxBytes` (`MAX_BYTES` by default, a
@@ -10,6 +6,10 @@ const HIDDEN = /[\p{Cc}\p{Cf}]/gu;
  * zero-width marks) are removed, since the text comes from any contract and is shown to
  * people.
  */
+const HEX = /^[0-9a-f]*$/i;
+const MAX_BYTES = 1024;
+const HIDDEN = /[\p{Cc}\p{Cf}]/gu;
+
 export function decodeAbiString(hex: string | null | undefined, maxBytes = MAX_BYTES): string {
     if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) {
         throw new RangeError(

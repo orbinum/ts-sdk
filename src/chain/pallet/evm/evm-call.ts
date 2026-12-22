@@ -12,8 +12,8 @@ import { evmGasArgs } from './evm-gas-args';
  * Ethereum transaction. The extrinsic is signed for `source`'s account
  * (`[source ‖ 0x00×12]`), so any key that signs for it works: a post-quantum one
  * included, for an account that bound one or was born post-quantum. The contract sees
- * `source` as `msg.sender`. Gas is paid from `source` at `maxFeePerGas`; the result is
- * `EVM.Executed` or `EVM.ExecutedFailed` among the events.
+ * `source` as `msg.sender`. Gas is paid from `source` at `maxFeePerGas`; a call that
+ * reverts still pays its gas and comes back not ok, its error `EVM.ExecutedFailed`.
  */
 export function evmCall(
     substrate: SubstrateClient,

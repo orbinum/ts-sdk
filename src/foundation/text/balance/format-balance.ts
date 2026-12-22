@@ -1,8 +1,6 @@
 import { bigintFormatUnits, isBigIntLikeInteger, normalizeDecimalForDisplay } from '../decimal';
 import type { FormatOptions } from './format-options';
 
-const MAX_RAW_LENGTH = 100;
-
 /**
  * A raw on-chain amount, in the smallest unit, for people: thousands grouped with
  * commas, a dot for the decimal point, trailing zeros trimmed, and the symbol appended.
@@ -11,9 +9,12 @@ const MAX_RAW_LENGTH = 100;
  * smallest unit, never an already-decimal amount, so how an input is spelled never
  * changes its scale. Bigint arithmetic only, so nothing past 2^53 loses precision.
  * Anything else (a fraction, grouped digits, scientific notation, a leading `+`, more
- * than `MAX_RAW_LENGTH` characters) and `null` render as zero: a balance nobody can
+ * than `MAX_RAW_LENGTH` characters), `null`, and `decimals` or `precision` outside 0 to 255
+ * render as zero: a balance nobody can
  * explain is worse than a visible zero.
  */
+const MAX_RAW_LENGTH = 100;
+
 export function formatBalance(
     raw: string | bigint | number | null | undefined,
     options: FormatOptions = {}
@@ -21,6 +22,7 @@ export function formatBalance(
     const { decimals = 18, symbol = 'ORB', showSymbol = true, precision = 6 } = options;
     const zero = showSymbol ? `0 ${symbol}` : '0';
     if (raw === null || raw === undefined) return zero;
+    if (!Number.isInteger(precision) || precision < 0 || precision > 255) return zero;
     if (typeof raw === 'number' && !Number.isInteger(raw)) return zero;
     const rawStr = String(raw).trim();
     if (!rawStr || rawStr.length > MAX_RAW_LENGTH || !isBigIntLikeInteger(rawStr)) return zero;

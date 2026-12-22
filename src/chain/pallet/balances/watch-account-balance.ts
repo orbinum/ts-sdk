@@ -1,8 +1,19 @@
 import type { SubstrateClient } from '../../substrate/client';
 import { toSs58 } from '../shared';
 import type { AccountBalance } from './account-balance';
-import { accountBalanceOf, type RawAccount } from './account-balance-of';
+import { accountBalanceOf } from './account-balance-of';
+import type { RawAccount } from './raw-account';
 
+/**
+ * Pushes `account`'s balance and nonce to `onBalance` at every best block that changes
+ * it, starting with the current one, over the client's open connection. Returns the
+ * function that stops it. `onError` hears a broken subscription: the caller falls back
+ * to reading, it does not end with a balance that silently stopped moving.
+ *
+ * SAFETY: `substrate.unsafe` is polkadot-api's untyped API, which has no descriptors to
+ * type it; the cast names the shape of the storage (`System.Account`, watched) the
+ * runtime's metadata declares, and an entry the runtime lacks throws when it is read.
+ */
 type Subscription = { unsubscribe(): void };
 type Watchable = {
     query: {
@@ -22,12 +33,6 @@ type Watchable = {
     };
 };
 
-/**
- * Pushes `account`'s balance and nonce to `onBalance` at every best block that changes
- * it, starting with the current one, over the client's open connection. Returns the
- * function that stops it. `onError` hears a broken subscription: the caller falls back
- * to reading, it does not end with a balance that silently stopped moving.
- */
 export function watchAccountBalance(
     substrate: SubstrateClient,
     account: string,
