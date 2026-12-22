@@ -4,8 +4,9 @@ import { getPageWindow } from '../page';
 /**
  * `window.orbinum`, or null when Orbinum Wallet is not on this page (or there is no
  * page). Never throws: "not installed" is an answer, and the dapp chooses what to show.
- * Each property is read once, inside a guard, so a getter another script planted can
- * neither throw out of here nor answer one value to the check and another after it.
+ * The check reads inside a guard, so a getter another script planted cannot throw out
+ * of here. The live object is returned: a script on the page can still redefine it, as
+ * it can anything on the page.
  */
 export function getOrbinumProvider(): OrbinumProvider | null {
     try {

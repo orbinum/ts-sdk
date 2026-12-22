@@ -12,13 +12,12 @@ export {
     shieldCallArgs,
 } from './calls';
 export {
+    boundaryFeeOf,
     isNativeAsset,
     isTransferShape,
     MAX_PROOF_BYTES,
-    MIN_SPEND_FEE,
     NATIVE_ASSET_ID,
     SPEND_FEE_BYTES,
-    spendFeeFloor,
     TRANSFER_SHAPES,
 } from './constants';
 export {
@@ -44,7 +43,10 @@ export type {
     BoundSpentEvent,
     ClaimFeesParams,
     CommitmentsInsertedEvent,
+    BoundaryFeePaidEvent,
     FeeCreditedEvent,
+    FeeParameters,
+    FeeParametersSetEvent,
     FeesClaimedEvent,
     LegacyPoolClosedEvent,
     MerkleRootUpdatedEvent,
@@ -54,6 +56,7 @@ export type {
     ShieldedEvent,
     ShieldedPoolEvent,
     ShieldParams,
+    SpendPricePaidEvent,
     TreeSealedEvent,
     UnshieldedEvent,
 } from './types';

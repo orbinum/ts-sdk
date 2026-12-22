@@ -8,14 +8,16 @@ import {
     readMaxPointsToBalance,
     readMinPrivateEntry,
     readPrivatePool,
+    readSlashHold,
 } from '../storage';
 import type { PrivateEntryRefusal } from '../types';
 
 /**
  * What the chain would refuse an entry of `amount` of `assetId` (ORB by default) into
- * pool `poolId` with, or null, checked before proving: the asset ORB, the pool open to private members and to new members, not
- * slashed past `MaxPointsToBalance`, the private minimum, for its first private member
- * the pool's join minimum and member limits, and room in this era's entries.
+ * pool `poolId` with, or null, checked before proving: the asset ORB, the pool open to
+ * private members, not held by a deferred slash (`SlashHolds`), open to new members and not
+ * slashed past `MaxPointsToBalance`, the private minimum, for its first private member the
+ * pool's join minimum and member limits, and room in this era's entries.
  */
 export async function privateEntryRefusal(
     substrate: SubstrateClient,
@@ -24,14 +26,17 @@ export async function privateEntryRefusal(
     assetId: number | bigint = NATIVE_ASSET_ID
 ): Promise<PrivateEntryRefusal | null> {
     if (BigInt(assetId) !== BigInt(NATIVE_ASSET_ID)) return 'WrongAsset';
-    const [privatePool, pool, minEntry, maxPointsToBalance] = await Promise.all([
+    const [privatePool, pool, minEntry, maxPointsToBalance, hold, era] = await Promise.all([
         readPrivatePool(substrate, poolId),
         readPool(substrate, poolId),
         readMinPrivateEntry(substrate),
         readMaxPointsToBalance(substrate),
+        readSlashHold(substrate, poolId),
+        readActiveEra(substrate),
     ]);
     if (!pool) return 'NoSuchPool';
     if (!privatePool?.enabled || privatePool.windDown) return 'NotPrivate';
+    if (hold !== null && era < hold) return 'SlashPending';
     if (pool.state !== 'Open') return 'PoolNotOpen';
     if (
         pool.points > 0n &&
@@ -55,6 +60,5 @@ export async function privateEntryRefusal(
             return 'TooManyMembers';
         }
     }
-    const era = await readActiveEra(substrate);
     return (await readEntryQueueFull(substrate, poolId, era)) ? 'QueueFull' : null;
 }

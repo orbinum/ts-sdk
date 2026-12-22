@@ -51,10 +51,33 @@ describe('getEd25519TextSigner', () => {
     it('signs a transaction text only through signTransactionText', async () => {
         const spy = vi.fn(sign);
         const signer = getEd25519TextSigner(ADDRESS, spy);
-        const text = new TextEncoder().encode('Orbinum transaction\nchain: 0x00\naction: X');
+        const text = new TextEncoder().encode(
+            `Orbinum transaction\nchain: 0x${'00'.repeat(32)}\naction: X`
+        );
         expect(await signer.signTransactionText(text)).toEqual(await sign(text));
         await expect(signer.signTransactionText(Uint8Array.of(1))).rejects.toThrow(
             /not an Orbinum transaction text/
+        );
+        await expect(
+            signer.signTransactionText(
+                new TextEncoder().encode('Orbinum transaction\nchain: 0x00\naction: X')
+            )
+        ).rejects.toThrow(/not an Orbinum transaction text/);
+        expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it('signs a transaction text only for its expected chain', async () => {
+        const spy = vi.fn(sign);
+        const expectedGenesis = '0x' + 'aa'.repeat(32);
+        const signer = getEd25519TextSigner(ADDRESS, spy, { expectedGenesis });
+        const textFor = (genesis: string) =>
+            new TextEncoder().encode(`<Bytes>Orbinum transaction\nchain: ${genesis}\naction: X`);
+        await expect(signer.signTransactionText(textFor('0x' + 'bb'.repeat(32)))).rejects.toThrow(
+            /another chain/
+        );
+        expect(spy).not.toHaveBeenCalled();
+        await signer.signTransactionText(
+            textFor(expectedGenesis.toUpperCase().replace('0X', '0x'))
         );
         expect(spy).toHaveBeenCalledTimes(1);
     });

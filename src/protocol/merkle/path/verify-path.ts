@@ -19,7 +19,9 @@ export function verifyPath(
         return false;
     }
     if (!isCanonicalDigestHex(leaf) || !isCanonicalDigestHex(root)) return false;
-    if (!path.every((sibling) => isCanonicalDigestHex(sibling))) return false;
+    for (let level = 0; level < MERKLE_DEPTH; level++) {
+        if (!isCanonicalDigestHex(path[level])) return false;
+    }
     const local = leafIndex % LEAVES_PER_TREE;
     let cur = leaf;
     for (let level = 0; level < MERKLE_DEPTH; level++) {

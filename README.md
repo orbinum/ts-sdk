@@ -15,7 +15,7 @@ The public TypeScript SDK for Orbinum. It covers:
   Cloudflare Workers. Backends not on Node verify payments with `orbinum-verify.wasm`, a
   WASI module.
 
-Status: testnet. Version 0.1.1, for runtime spec 27 or later.
+Status: testnet. Version 0.2.0, for runtime spec 28 or later.
 
 ## Entry points
 

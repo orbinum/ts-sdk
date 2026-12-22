@@ -1,30 +1,27 @@
 import { describe, it, expect } from 'vitest';
 import {
-    MIN_SPEND_FEE,
+    boundaryFeeOf,
     TRANSFER_SHAPES,
     isTransferShape,
     NATIVE_ASSET_ID,
     isNativeAsset,
     SPEND_FEE_BYTES,
-    spendFeeFloor,
 } from '../../../../src/chain/pallet/shielded-pool/constants';
 
 /**
- * Runtime parameters the chain enforces.
- *
- * These are values a wallet cannot derive and must not choose. `MIN_SPEND_FEE`
- * in particular is what `planTransfer`/`planUnshield` need for their required
- * `fee` argument — without it a host recovers the number from a rejected
- * extrinsic, which is a poor way to learn a consensus rule.
+ * Runtime parameters the chain enforces: values a wallet cannot derive and must not choose.
+ * Fees are quoted by the chain; `boundaryFeeOf` only repeats its boundary fee arithmetic.
  */
-describe('MIN_SPEND_FEE', () => {
-    it('is 0.001 ORB in planck, matching the runtime MinSpendFee', () => {
-        expect(MIN_SPEND_FEE).toBe(1_000_000_000_000_000n);
-        expect(MIN_SPEND_FEE).toBe(10n ** 18n / 1000n);
-    });
+const ORB = 10n ** 18n;
+const SCHEDULE = {
+    storageWeight: 12_800_000_000n,
+    boundaryFee: 2_500,
+    boundaryFeeCap: 1_000n * ORB,
+};
 
-    it('is a bigint — planck exceeds what a number holds exactly', () => {
-        expect(typeof MIN_SPEND_FEE).toBe('bigint');
+describe('SPEND_FEE_BYTES', () => {
+    it('is the kilobyte the storage fee is charged by', () => {
+        expect(SPEND_FEE_BYTES).toBe(1024);
     });
 });
 
@@ -66,32 +63,24 @@ describe('isNativeAsset', () => {
     });
 });
 
-describe('spendFeeFloor', () => {
-    const tagged = new Uint8Array(101);
-    const handshake = new Uint8Array(1317);
-
-    it('is one MIN_SPEND_FEE per SPEND_FEE_BYTES of stored state, as the runtime counts it', () => {
-        expect(SPEND_FEE_BYTES).toBe(1024);
-        expect(spendFeeFloor({ nullifiers: 2, memos: [tagged, tagged] })).toBe(MIN_SPEND_FEE);
-        expect(spendFeeFloor({ nullifiers: 1, memos: [handshake, tagged] })).toBe(
-            2n * MIN_SPEND_FEE
-        );
-        expect(
-            spendFeeFloor({ nullifiers: 8, memos: Array.from({ length: 8 }, () => handshake) })
-        ).toBe(12n * MIN_SPEND_FEE);
-        expect(
-            spendFeeFloor({ nullifiers: 8, memos: Array.from({ length: 8 }, () => tagged) })
-        ).toBe(2n * MIN_SPEND_FEE);
+describe('boundaryFeeOf', () => {
+    it('is the rate rounded up, as the runtime counts it', () => {
+        expect(boundaryFeeOf(SCHEDULE, 10n * ORB)).toBe(ORB / 40n);
+        expect(boundaryFeeOf(SCHEDULE, 1n)).toBe(1n);
+        expect(boundaryFeeOf(SCHEDULE, 0n)).toBe(0n);
     });
 
-    it('charges one floor at least, in the asset floor it is given', () => {
-        expect(spendFeeFloor({ nullifiers: 1, memos: [] })).toBe(MIN_SPEND_FEE);
-        expect(spendFeeFloor({ nullifiers: 1, memos: [] }, 7n)).toBe(7n);
-        expect(spendFeeFloor({ nullifiers: 1, memos: [handshake] }, 7n, 100)).toBe(7n * 15n);
+    it('stops at the cap', () => {
+        expect(boundaryFeeOf(SCHEDULE, 1_000_000n * ORB)).toBe(1_000n * ORB);
     });
 
-    it('refuses a count or slice that is not one', () => {
-        expect(() => spendFeeFloor({ nullifiers: -1, memos: [] })).toThrow(/count/);
-        expect(() => spendFeeFloor({ nullifiers: 1, memos: [] }, 1n, 0)).toThrow(/positive/);
+    it('charges nothing without a rate or for another asset', () => {
+        expect(boundaryFeeOf({ ...SCHEDULE, boundaryFee: 0 }, 10n * ORB)).toBe(0n);
+        expect(boundaryFeeOf(SCHEDULE, 10n * ORB, 1)).toBe(0n);
+    });
+
+    it('refuses a negative amount or a rate that is not parts per million', () => {
+        expect(() => boundaryFeeOf(SCHEDULE, -1n)).toThrow(/amount/);
+        expect(() => boundaryFeeOf({ ...SCHEDULE, boundaryFee: 0.5 }, 1n)).toThrow(/parts/);
     });
 });

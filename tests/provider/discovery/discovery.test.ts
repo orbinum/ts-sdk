@@ -8,6 +8,7 @@ import {
 import {
     ORBINUM_WALLET_RDNS,
     announceEip6963Provider,
+    isEip6963ProviderDetail,
     requestEip6963Providers,
 } from '../../../src/provider/eip6963/index';
 import type { Eip1193Provider } from '../../../src/provider/eip1193/index';
@@ -36,7 +37,12 @@ const orbinum = {
     removeListener: vi.fn(),
 } as unknown as OrbinumProvider;
 
-const info = (rdns: string, uuid: string) => ({ uuid, name: rdns, icon: 'data:,', rdns });
+const info = (rdns: string, uuid: string) => ({
+    uuid,
+    name: rdns,
+    icon: 'data:image/svg+xml,',
+    rdns,
+});
 
 afterEach(() => {
     if (hadWindow) globals.window = realWindow;
@@ -197,5 +203,60 @@ describe('EIP-6963', () => {
     it('falls back to window.orbinum.ethereum when nothing is announced', async () => {
         page().orbinum = orbinum;
         expect(await getOrbinumEip1193Provider({ timeoutMs: 10 })).toBe(ethereum);
+    });
+});
+
+describe('hardening', () => {
+    it('refuses an announcement whose icon is not a data image, or whose fields are oversized', () => {
+        const detail = (over: Record<string, unknown>) => ({
+            info: { ...info('x', '1'), ...over },
+            provider: ethereum,
+        });
+        expect(isEip6963ProviderDetail(detail({}))).toBe(true);
+        expect(isEip6963ProviderDetail(detail({ icon: 'https://tracker.example/x.png' }))).toBe(
+            false
+        );
+        expect(isEip6963ProviderDetail(detail({ name: 'x'.repeat(257) }))).toBe(false);
+        expect(isEip6963ProviderDetail(detail({ uuid: '' }))).toBe(false);
+    });
+
+    it('checks the frozen copy, so a getter cannot answer differently after the check', async () => {
+        const target = page();
+        let reads = 0;
+        const shifty = {
+            info: info('shifty', 's'),
+            get provider() {
+                reads++;
+                return reads === 1 ? ethereum : {};
+            },
+        };
+        const onRequest = () =>
+            target.dispatchEvent(
+                Object.assign(new Event('eip6963:announceProvider'), { detail: shifty })
+            );
+        target.addEventListener('eip6963:requestProvider', onRequest);
+        const found = await requestEip6963Providers({ timeoutMs: 10 });
+        target.removeEventListener('eip6963:requestProvider', onRequest);
+        expect(found.every((d) => typeof d.provider.request === 'function')).toBe(true);
+        expect(reads).toBe(1);
+    });
+
+    it('skips an injected ethereum that is not a provider', async () => {
+        const target = page();
+        target.orbinum = { ...orbinum, ethereum: {} };
+        const stop = announceEip6963Provider({
+            info: info(ORBINUM_WALLET_RDNS, 'only'),
+            provider: ethereum,
+        });
+        expect(await getOrbinumEip1193Provider({ timeoutMs: 10 })).toBe(ethereum);
+        stop();
+    });
+
+    it('refuses a timeout no timer can honour', async () => {
+        page();
+        for (const timeoutMs of [-1, Number.NaN, Number.POSITIVE_INFINITY, 2 ** 31]) {
+            expect(() => waitForOrbinumProvider({ timeoutMs })).toThrow(RangeError);
+            await expect(requestEip6963Providers({ timeoutMs })).rejects.toThrow(RangeError);
+        }
     });
 });

@@ -1,7 +1,8 @@
 import type { SubstrateClient } from '../../substrate/client';
 import { toSs58 } from '../shared';
 import type { AccountBalance } from './account-balance';
-import { accountBalanceOf, type RawAccount } from './account-balance-of';
+import { accountBalanceOf } from './account-balance-of';
+import type { RawAccount } from './raw-account';
 
 type Subscription = { unsubscribe(): void };
 type Watchable = {

@@ -1,7 +1,6 @@
 import { fromHex } from '../../../../foundation/encoding';
 import type { AccountBalance } from '../account-balance';
 
-/** nonce, consumers, providers, sufficients (`u32` each), then free, reserved, frozen, flags (`u128` each). */
 const ACCOUNT_INFO_BYTES = 80;
 const ACCOUNT_DATA_OFFSET = 16;
 
@@ -13,7 +12,8 @@ function u128At(bytes: Uint8Array, offset: number): bigint {
 
 /**
  * The balance and nonce a `state_getStorage` answer for `System.Account` holds (a SCALE
- * `AccountInfo`): zeros for `null`, an account the chain has never seen. Throws on any
+ * `AccountInfo`: nonce, consumers, providers, sufficients as `u32`, then free, reserved,
+ * frozen, flags as `u128`): zeros for `null`, an account the chain has never seen. Throws on any
  * other length, so a malformed answer is never shown as a balance.
  */
 export function decodeAccountInfo(raw: string | null): AccountBalance {

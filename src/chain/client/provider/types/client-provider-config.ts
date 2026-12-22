@@ -1,7 +1,10 @@
 import type { MetadataCache } from '../../../substrate/metadata-cache';
 
 /**
- * `evmRpc`, `evmRpcPeer` and `evmOverWs` are as in `OrbinumClientConfig`.
+ * `evmRpc`, `evmRpcPeer` and `evmOverWs` are as in `OrbinumClientConfig`. `expectedGenesis`
+ * pins the chain; without it, the genesis the first connection finds is pinned, so a
+ * reconnect to a node serving another chain (a reset testnet, a host that now points
+ * elsewhere) fails instead of signing for it.
  * Connection tuning; every field but `substrateWs` has a default, to override for a
  * network whose latency or stability differs from a normal browser-to-node link.
  * `connectTimeoutMs` bounds the handshake (8000); `metadataCache` keeps the runtime
@@ -23,6 +26,7 @@ export interface ClientProviderConfig {
     evmOverWs?: boolean;
     connectTimeoutMs?: number;
     metadataCache?: MetadataCache;
+    expectedGenesis?: string;
     heartbeatIntervalMs?: number;
     heartbeatTimeoutMs?: number;
     unresponsiveAfterMs?: number;

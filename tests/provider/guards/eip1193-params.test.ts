@@ -76,11 +76,22 @@ describe('isPersonalSignParams / isSignTypedDataV4Params / isSwitchChainParams',
     });
 
     it('takes typed data as JSON or an object, with the four members', () => {
-        const typed = { types: {}, primaryType: 'Mail', domain: {}, message: {} };
+        const typed = { types: { Mail: [] }, primaryType: 'Mail', domain: {}, message: {} };
         expect(isSignTypedDataV4Params([FROM, JSON.stringify(typed)])).toBe(true);
         expect(isSignTypedDataV4Params([FROM, typed])).toBe(true);
         expect(isSignTypedDataV4Params([FROM, '{not json'])).toBe(false);
         expect(isSignTypedDataV4Params([FROM, { types: {} }])).toBe(false);
+        expect(isSignTypedDataV4Params([FROM, typed, 'extra'])).toBe(false);
+        expect(isSignTypedDataV4Params([FROM, { ...typed, primaryType: 'Other' }])).toBe(false);
+        expect(isSignTypedDataV4Params([FROM, { ...typed, primaryType: 'constructor' }])).toBe(
+            false
+        );
+        expect(
+            isSignTypedDataV4Params([
+                FROM,
+                '{"types":{"__proto__":[],"Mail":[]},"primaryType":"Mail","domain":{},"message":{}}',
+            ])
+        ).toBe(false);
     });
 
     it('measures typed data sent as an object, and refuses one that cannot be serialised', () => {

@@ -18,6 +18,5 @@ export {
     PRIVATE_CALL_MAX_STEPS,
     privateCallGasLimit,
     privateCallIntrinsicGas,
-    privateCallMinFee,
 } from './private-call';
 export type { PrivateCallRequest, PrivateCallStep, PrivateCallTerms } from './private-call';

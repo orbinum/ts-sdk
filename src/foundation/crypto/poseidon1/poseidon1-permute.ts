@@ -1,4 +1,5 @@
-import { kbAdd, kbMul } from '../field/koala-bear-ops';
+import { kbAdd } from '../field/kb-add';
+import { kbMul } from '../field/kb-mul';
 import { MDS_FIRST_ROW, ROUND_CONSTANTS } from './poseidon1-constants';
 
 /**

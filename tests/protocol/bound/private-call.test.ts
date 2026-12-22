@@ -12,7 +12,6 @@ import {
     encodeBoundAction,
     privateCallGasLimit,
     privateCallIntrinsicGas,
-    privateCallMinFee,
     type BoundAction,
     type PrivateCallRequest,
 } from '../../../src/protocol';
@@ -110,10 +109,6 @@ describe('gas and fee', () => {
             { target, input: new Uint8Array(10), value: 0n },
         ];
         expect(privateCallIntrinsicGas(steps)).toBe(21_000n + 16n * 16_384n + 21_000n + 40n);
-    });
-
-    it('is the spend fee and the whole gas limit at the price', () => {
-        expect(privateCallMinFee(100n, 7n, 1_000n)).toBe(1_700n);
     });
 });
 

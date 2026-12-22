@@ -5,7 +5,12 @@ import { getOrbinumProvider } from './get-orbinum-provider';
 
 const injectedEthereum = (): Eip1193Provider | null => {
     try {
-        return getOrbinumProvider()?.ethereum ?? null;
+        const ethereum: unknown = getOrbinumProvider()?.ethereum;
+        return typeof ethereum === 'object' &&
+            ethereum !== null &&
+            typeof (ethereum as Partial<Eip1193Provider>).request === 'function'
+            ? (ethereum as Eip1193Provider)
+            : null;
     } catch {
         return null;
     }
@@ -16,7 +21,7 @@ const injectedEthereum = (): Eip1193Provider | null => {
  * which another wallet may own. The wallet announces through EIP-6963 the very object
  * it injects as `window.orbinum.ethereum`, and discovery is not authenticated (any
  * script can announce Orbinum's `rdns`), so the injected provider wins whenever it is
- * there; without it, a single claimant is taken and several are refused. Null when the
+ * there and has a `request`; without it, a single claimant is taken and several are refused. Null when the
  * wallet is not on the page.
  */
 export async function getOrbinumEip1193Provider(

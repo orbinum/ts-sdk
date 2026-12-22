@@ -9,7 +9,9 @@ export type {
     AssetVerifiedEvent,
     BoundSpentEvent,
     CommitmentsInsertedEvent,
+    BoundaryFeePaidEvent,
     FeeCreditedEvent,
+    FeeParametersSetEvent,
     FeesClaimedEvent,
     LegacyPoolClosedEvent,
     MerkleRootUpdatedEvent,
@@ -18,7 +20,9 @@ export type {
     PoolReopenedEvent,
     ShieldedEvent,
     ShieldedPoolEvent,
+    SpendPricePaidEvent,
     TreeSealedEvent,
     UnshieldedEvent,
 } from './events';
 export type { ClaimFeesParams, ShieldParams } from './params';
+export type { FeeParameters } from './fee-parameters';

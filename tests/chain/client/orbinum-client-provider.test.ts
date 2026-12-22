@@ -16,10 +16,16 @@ vi.mock('../../../src/chain/client/orbinum-client', () => ({
     },
 }));
 
-function makeOrbinumClient(requestResult: unknown = { peers: 1 }): OrbinumClient {
+const GENESIS = '0x' + '11'.repeat(32);
+
+function makeOrbinumClient(
+    requestResult: unknown = { peers: 1 },
+    genesis: string = GENESIS
+): OrbinumClient {
     return {
         substrate: {
             request: vi.fn().mockResolvedValue(requestResult),
+            chainGenesis: vi.fn().mockResolvedValue(genesis),
         },
         evm: null,
         destroy: vi.fn(),
@@ -652,5 +658,31 @@ describe('OrbinumClientProvider — reset while an attempt is in flight', () => 
         provider.connect();
         await provider.getOrbinumClient();
         expect(vi.mocked(OrbinumClient.connect).mock.calls[0]![0]).toMatchObject({ metadataCache });
+    });
+
+    it('pins the genesis the first connection found for every later one', async () => {
+        vi.mocked(OrbinumClient.connect).mockResolvedValueOnce(makeOrbinumClient());
+        const provider = makeProvider();
+        provider.connect();
+        await provider.getOrbinumClient();
+        expect(vi.mocked(OrbinumClient.connect).mock.calls[0]![0].expectedGenesis).toBeUndefined();
+        provider.reset();
+        vi.mocked(OrbinumClient.connect).mockResolvedValueOnce(makeOrbinumClient());
+        provider.connect();
+        await provider.getOrbinumClient();
+        expect(vi.mocked(OrbinumClient.connect).mock.calls[1]![0]).toMatchObject({
+            expectedGenesis: GENESIS,
+        });
+    });
+
+    it('connects with the expectedGenesis it is given', async () => {
+        vi.mocked(OrbinumClient.connect).mockResolvedValueOnce(makeOrbinumClient());
+        const expectedGenesis = '0x' + '22'.repeat(32);
+        const provider = makeProvider({ expectedGenesis });
+        provider.connect();
+        await provider.getOrbinumClient();
+        expect(vi.mocked(OrbinumClient.connect).mock.calls[0]![0]).toMatchObject({
+            expectedGenesis,
+        });
     });
 });

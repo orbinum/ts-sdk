@@ -7,7 +7,8 @@ import { classicalSignatures } from './classical-signatures';
 import { getAccountKey } from './get-account-key';
 import { isClassicalLocked } from './is-classical-locked';
 import { lockClassical } from './lock-classical';
-import { type KeyRotation, rotateKey } from './rotate-key';
+import type { KeyRotation } from './key-rotation';
+import { rotateKey } from './rotate-key';
 import { rotationNonce } from './rotation-nonce';
 
 /** The `AccountKeys` pallet bound to one client: a facade over `getAccountKey`, `isClassicalLocked`, `classicalSignatures`, `bindKey`, `rotationNonce`, `rotateKey` and `lockClassical`. */

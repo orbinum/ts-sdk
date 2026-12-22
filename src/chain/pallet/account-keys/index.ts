@@ -9,5 +9,6 @@ export { classicalSignatures } from './classical-signatures';
 export { getAccountKey } from './get-account-key';
 export { isClassicalLocked } from './is-classical-locked';
 export { lockClassical } from './lock-classical';
-export { type KeyRotation, rotateKey } from './rotate-key';
+export type { KeyRotation } from './key-rotation';
+export { rotateKey } from './rotate-key';
 export { rotationNonce } from './rotation-nonce';

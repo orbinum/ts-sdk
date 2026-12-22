@@ -177,6 +177,21 @@ describe('orbproof1 payment proofs', () => {
         });
     });
 
+    it('throws a TypeError for a recipient or expectation wired wrong', () => {
+        expect(() =>
+            checkPqPaymentProof(proof, {
+                recipient: { ...bob, owner: '0x' + 'ff'.repeat(48) },
+                expected,
+            })
+        ).toThrow(TypeError);
+        expect(() =>
+            checkPqPaymentProof(proof, {
+                recipient: bob,
+                expected: { ...expected, value: 1 as unknown as bigint },
+            })
+        ).toThrow(TypeError);
+    });
+
     it('refuses another payee, another message key and a broken checksum', () => {
         const alice = checkPqRecipient(aliceCase.address, `0x${aliceCase.bundle}`)!;
         expect(checkPqPaymentProof(proof, { recipient: alice, expected })).toEqual({

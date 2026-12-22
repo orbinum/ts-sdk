@@ -25,6 +25,7 @@ export type PrivateStakingStorage = {
             };
             MinEntry: Value<Num>;
             Sweeps: StorageMap<[number], unknown>;
+            SlashHolds: StorageMap<[number], number | undefined>;
         };
         NominationPools: {
             PoolMembers: StorageMap<
@@ -48,6 +49,7 @@ export type PrivateStakingStorage = {
             VirtualOffset(): Promise<Num>;
             MaxQueue(): Promise<number>;
             MaxPages(): Promise<number>;
+            MaxEntryWait(): Promise<number>;
         };
         NominationPools: {
             MaxUnbonding(): Promise<number>;

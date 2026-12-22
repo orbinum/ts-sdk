@@ -61,6 +61,12 @@ describe('share pricing', () => {
         expect(privateSharesFor(quote({ windDown: wind }), ORB)).toBe(0n);
     });
 
+    it('estimates an entry at the pro-rata count below a price of one, as after a slash', () => {
+        const slashed = quote({ netValue: 50n * ORB });
+        expect(privateSharesFor(slashed, 10n * ORB)).toBe(20n * ORB);
+        expect(privateSharesFor(quote(), 11n * ORB)).toBe((11n * ORB * 101n) / 111n);
+    });
+
     it('estimates an entry at one share per ORB in an empty pool', () => {
         expect(privateSharesFor(quote({ supply: 0n, netValue: 0n }), 10n * ORB)).toBe(10n * ORB);
     });

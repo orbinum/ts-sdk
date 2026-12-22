@@ -8,6 +8,6 @@
 export { callAccountOf } from './account';
 export { assertCallDigest, assertPrivateCallRequest, assertPrivateCallTerms } from './check';
 export { privateCallRequestCodec, privateCallRequestFields, readPrivateCallRequest } from './codec';
-export { privateCallGasLimit, privateCallIntrinsicGas, privateCallMinFee } from './gas';
+export { privateCallGasLimit, privateCallIntrinsicGas } from './gas';
 export { PRIVATE_CALL_MAX_GAS, PRIVATE_CALL_MAX_INPUT, PRIVATE_CALL_MAX_STEPS } from './limits';
 export type { PrivateCallRequest, PrivateCallStep, PrivateCallTerms } from './types';

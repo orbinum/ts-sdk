@@ -22,7 +22,7 @@ export async function ismpEvents(
     if (!isBlock(from) || !isBlock(to) || to < from || to - from >= MAX_BLOCKS) {
         throw new RangeError(`ismpEvents: invalid block range ${from}..${to}`);
     }
-    const events: Record<string, unknown[]> = {};
+    const events: Record<string, unknown[]> = Object.create(null);
     for (let start = from; start <= to; start += CHUNK_BLOCKS) {
         const end = Math.min(start + CHUNK_BLOCKS - 1, to);
         const page = await withBusyRetry(() =>

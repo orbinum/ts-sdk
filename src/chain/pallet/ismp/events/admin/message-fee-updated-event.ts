@@ -1,8 +1,9 @@
 /**
- * `MessageFeeUpdated { fee, byte_fee }`: the admin changed what a signed dispatch costs,
- * `fee` per message plus `byteFee` per body byte, in planck.
+ * `MessageFeeUpdated { weight, byte_weight }`: the admin changed what a signed dispatch is
+ * charged, in weight: `weight` per message plus `byteWeight` per body byte, each priced at
+ * dispatch as any transaction's weight is.
  */
 export type MessageFeeUpdatedEvent = {
-    fee: bigint;
-    byteFee: bigint;
+    weight: bigint;
+    byteWeight: bigint;
 };

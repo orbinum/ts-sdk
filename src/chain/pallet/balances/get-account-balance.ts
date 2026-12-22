@@ -1,7 +1,8 @@
 import type { SubstrateClient } from '../../substrate/client';
 import { toSs58 } from '../shared';
 import type { AccountBalance } from './account-balance';
-import { accountBalanceOf, type RawAccount } from './account-balance-of';
+import { accountBalanceOf } from './account-balance-of';
+import type { RawAccount } from './raw-account';
 
 /** `account`'s balance and nonce at the best block (zeros for an account never seen). */
 export async function getAccountBalance(

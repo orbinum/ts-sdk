@@ -76,13 +76,12 @@ export {
     insertedLeaves,
     isAlreadySpentError,
     isGhostNoteError,
+    boundaryFeeOf,
     isNativeAsset,
     isTransferShape,
     KNOWN_PALLET_ERRORS,
     MAX_PROOF_BYTES,
-    MIN_SPEND_FEE,
     SPEND_FEE_BYTES,
-    spendFeeFloor,
     mintedLeaves,
     NATIVE_ASSET_ID,
     palletErrorKind,
@@ -100,7 +99,10 @@ export type {
     BoundSpentEvent,
     ClaimFeesParams,
     CommitmentsInsertedEvent,
+    BoundaryFeePaidEvent,
     FeeCreditedEvent,
+    FeeParameters,
+    FeeParametersSetEvent,
     FeesClaimedEvent,
     LegacyPoolClosedEvent,
     MerkleRootUpdatedEvent,
@@ -113,6 +115,7 @@ export type {
     ShieldedEvent,
     ShieldedPoolEvent,
     ShieldParams,
+    SpendPricePaidEvent,
     TreeSealedEvent,
     UnshieldedEvent,
 } from './shielded-pool';
@@ -227,7 +230,6 @@ export {
 } from './zk-verifier';
 export type { ZkVerificationStats } from './zk-verifier';
 export {
-    ISMP_TREASURY_ACCOUNT,
     ORBINUM_PALLET_IDS,
     palletAccountId,
     palletSubAccountId,

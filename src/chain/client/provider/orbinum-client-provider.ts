@@ -32,6 +32,9 @@ const INFLIGHT_TOLERANCE_FACTOR = 3;
  * times longer, since an unsigned spend makes it CPU-bound on proof verification, which
  * is exactly when probes time out. The backoff resets only after `stableAfterMs` live.
  *
+ * Every connection after the first must find the chain it found (or `expectedGenesis`):
+ * a node serving another chain is refused like a dead one, and nothing is signed for it.
+ *
  * `getOrbinumClient()` returns the live client or the attempt in flight, and throws when
  * there is neither, deliberately not waiting out a backoff that could last 30 s;
  * `tryGetOrbinumClient()` returns null instead. `rpcSend`, `rpcBatch`, `evmRpc` and
@@ -53,9 +56,11 @@ export class OrbinumClientProvider {
     private _stableTimer: ReturnType<typeof setTimeout> | null = null;
     private _reconnectAttempt = 0;
     private _listeners: Set<StatusListener> = new Set();
+    private _genesis: string | undefined;
 
     constructor(config: ClientProviderConfig) {
         this.config = config;
+        this._genesis = config.expectedGenesis;
         this.settings = providerSettings(config);
     }
 
@@ -122,10 +127,15 @@ export class OrbinumClientProvider {
         let clientPromise: Promise<OrbinumClient> | null = null;
         let own: OrbinumClient | null = null;
         try {
-            const connectConfig = connectConfigOf(this.config, connectTimeoutMs, () => {
-                if (own && this._orbinumClient === own && this._status === 'connected')
-                    this.emit({ status: 'connected', resumed: true });
-            });
+            const connectConfig = connectConfigOf(
+                this.config,
+                connectTimeoutMs,
+                () => {
+                    if (own && this._orbinumClient === own && this._status === 'connected')
+                        this.emit({ status: 'connected', resumed: true });
+                },
+                this._genesis
+            );
             clientPromise = OrbinumClient.connect(connectConfig);
             const client = await Promise.race([clientPromise, timeoutPromise]);
             orphanClient = client;
@@ -133,6 +143,14 @@ export class OrbinumClientProvider {
             clearTimeout(timeoutId!);
             if (generation !== this._generation) throw new ConnectionSupersededError();
             orphanClient = null;
+            if (this._genesis === undefined) {
+                client.substrate.chainGenesis().then(
+                    (genesis) => {
+                        this._genesis ??= genesis;
+                    },
+                    () => undefined
+                );
+            }
 
             this._orbinumClient = client;
             own = client;

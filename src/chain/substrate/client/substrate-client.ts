@@ -39,9 +39,10 @@ import type { SubstrateConnectOptions } from './substrate-connect-options';
  *
  * The client pins its chain: the genesis `expectedGenesis` names (a node serving another
  * chain is refused at `connect`, and at the first submit when adopted), else the node's
- * own, read once. `submitSigned` and `signAndSubmit` hand the signer only transactions for
- * that chain, so a node that resets or is swapped under a running session gets no
- * signature valid elsewhere.
+ * own, read once. `chainGenesis` answers it, lowercase, and rejects (asking again next time)
+ * when the node cannot be read or serves another chain. `submitSigned` (`signAndSubmitTx`,
+ * tracked) and `signAndSubmit` hand the signer only transactions for that chain, so a node
+ * that resets or is swapped under a running session gets no signature valid elsewhere.
  */
 export class SubstrateClient {
     private constructor(
@@ -87,11 +88,6 @@ export class SubstrateClient {
         return new SubstrateClient(papi, httpUrl ?? null, false, expectedGenesis);
     }
 
-    /**
-     * The genesis this client signs for, lowercase: `expectedGenesis` once the node is
-     * seen to serve it, else the node's own, read once. Rejects, and asks again next
-     * time, when the node cannot be read or serves another chain.
-     */
     chainGenesis(): Promise<string> {
         this._genesis ??= this.readChainGenesis().catch((e: unknown) => {
             this._genesis = null;
@@ -112,7 +108,6 @@ export class SubstrateClient {
         return served.toLowerCase();
     }
 
-    /** `signAndSubmitTx`, tracked, with the signer held to `chainGenesis`. */
     async submitSigned(
         tx: UnsafeTx,
         signer: SubstrateSigner,
