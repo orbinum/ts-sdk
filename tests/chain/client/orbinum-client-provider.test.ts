@@ -689,3 +689,32 @@ describe('OrbinumClientProvider — reset while an attempt is in flight', () => 
         });
     });
 });
+
+describe('OrbinumClientProvider — reset from status listeners', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it.each(['connected', 'disconnected', 'reconnecting'] as const)(
+        'stays idle without pending timers after reset on %s',
+        async (target) => {
+            const client = makeOrbinumClient();
+            vi.mocked(client.substrate.request).mockRejectedValue(new Error('offline'));
+            vi.mocked(OrbinumClient.connect).mockResolvedValue(client);
+            const provider = makeProvider({ heartbeatIntervalMs: 500, unresponsiveAfterMs: 0 });
+            provider.onStatusChange(({ status }) => {
+                if (status === target) provider.reset();
+            });
+
+            provider.connect();
+            await vi.advanceTimersByTimeAsync(500);
+
+            expect(provider.status).toBe('idle');
+            expect(client.destroy).toHaveBeenCalledTimes(1);
+            expect(vi.getTimerCount()).toBe(0);
+        }
+    );
+});

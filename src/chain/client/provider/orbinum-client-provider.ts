@@ -155,9 +155,9 @@ export class OrbinumClientProvider {
             this._orbinumClient = client;
             own = client;
             this._connectingPromise = null;
-            this.setStatus('connected');
             this.startHeartbeat();
             this.startStableTimer();
+            this.setStatus('connected');
 
             return client;
         } catch (err) {
@@ -213,7 +213,10 @@ export class OrbinumClientProvider {
                 ? unresponsiveAfterMs * INFLIGHT_TOLERANCE_FACTOR
                 : unresponsiveAfterMs;
             if (Date.now() - failingSince >= limit) {
+                const generation = this._generation;
                 this.setStatus('disconnected', 'Node is unreachable');
+                // A listener may have reset the provider and started a new attempt.
+                if (generation !== this._generation) return;
                 this.teardownClient();
                 this.scheduleReconnect();
             }
@@ -250,11 +253,11 @@ export class OrbinumClientProvider {
             this.settings.reconnectMaxMs
         );
         this._reconnectAttempt++;
-        this.setStatus('reconnecting');
         this._reconnectTimer = setTimeout(() => {
             this._reconnectTimer = null;
             if (this._status !== 'idle') this.startConnectAttempt();
         }, delay);
+        this.setStatus('reconnecting');
     }
 
     private cancelReconnect(): void {
