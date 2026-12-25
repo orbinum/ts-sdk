@@ -7,7 +7,8 @@ import type { TokenTransfer } from '../types';
 
 /**
  * The token's ERC-20 `Transfer` logs in the last 1001 blocks, latest first, at most
- * 100; with `holderAddress`, only those it sent or received.
+ * 100; with `holderAddress`, only those it sent or received. A self-transfer matches
+ * both filters, so count each log once before taking the latest 100.
  */
 export async function getTokenTransfers(
     evm: Pick<EvmClient, 'getBlockNumber' | 'request'>,
@@ -31,8 +32,16 @@ export async function getTokenTransfers(
             logsFor([TRANSFER, padded]),
             logsFor([TRANSFER, null, padded]),
         ]);
-        const merged = [...(sent ?? []), ...(received ?? [])];
-        merged.sort((a, b) => hexToNumber(b.blockNumber) - hexToNumber(a.blockNumber));
+        const unique = new Map<string, RawEvmLog>();
+        for (const log of [...(sent ?? []), ...(received ?? [])]) {
+            unique.set(`${log.transactionHash}:${log.logIndex}`.toLowerCase(), log);
+        }
+        const merged = [...unique.values()];
+        merged.sort(
+            (a, b) =>
+                hexToNumber(b.blockNumber) - hexToNumber(a.blockNumber) ||
+                hexToNumber(b.logIndex) - hexToNumber(a.logIndex)
+        );
         logs = merged.slice(0, 100);
     } else {
         const all = await logsFor([TRANSFER]);

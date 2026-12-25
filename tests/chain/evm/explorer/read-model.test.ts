@@ -229,16 +229,17 @@ describe('tokens', () => {
         expect(await explorer({ eth_call: () => null }).getTokenInfo(TOKEN)).toBeNull();
     });
 
+    const topic = (a: string) => '0x' + a.slice(2).padStart(64, '0');
+    const log = (from: string, to: string, n: number, index = 0) => ({
+        address: TOKEN,
+        topics: [ERC_EVENT_TOPICS.Transfer, topic(from), topic(to)],
+        data: '0x' + word(5n),
+        blockNumber: `0x${n.toString(16)}`,
+        transactionHash: `0x${n}`,
+        logIndex: `0x${index.toString(16)}`,
+    });
+
     it('reads Transfer logs, filtered by holder in both directions', async () => {
-        const topic = (a: string) => '0x' + a.slice(2).padStart(64, '0');
-        const log = (from: string, to: string, n: number) => ({
-            address: TOKEN,
-            topics: [ERC_EVENT_TOPICS.Transfer, topic(from), topic(to)],
-            data: '0x' + word(5n),
-            blockNumber: `0x${n.toString(16)}`,
-            transactionHash: `0x${n}`,
-            logIndex: '0x0',
-        });
         const asked: unknown[] = [];
         const ex = explorer({
             eth_blockNumber: () => '0x10',
@@ -262,6 +263,50 @@ describe('tokens', () => {
         await expect(ex.getTokenTransfers(TOKEN, 'not-an-address')).rejects.toThrow(
             /Invalid EVM address/
         );
+    });
+
+    type TransferLog = ReturnType<typeof log>;
+
+    function holderTransfers(sent: TransferLog[], received: TransferLog[]) {
+        const replies = [sent, received];
+        return explorer({
+            eth_blockNumber: () => '0x65',
+            eth_getLogs: () => replies.shift(),
+        }).getTokenTransfers(TOKEN, A);
+    }
+
+    it('counts each self-transfer once and orders logs across transactions in a block', async () => {
+        const first = log(A, A, 5, 15);
+        const second = log(A, A, 5, 16);
+        const incoming = { ...log(B, A, 5, 17), transactionHash: '0x6' };
+
+        const mine = await holderTransfers(
+            [first, second],
+            [{ ...first }, { ...second }, incoming]
+        );
+        expect(mine.map((t) => [t.transactionHash, t.logIndex])).toEqual([
+            ['0x6', 17],
+            ['0x5', 16],
+            ['0x5', 15],
+        ]);
+    });
+
+    it.each([99, 100, 101])(
+        'limits %i unique holder transfers after deduplication',
+        async (count) => {
+            const sent = Array.from({ length: count - 1 }, (_, i) => log(A, B, i + 1));
+            const self = log(A, A, count);
+            const mine = await holderTransfers([...sent, self], [{ ...self }]);
+
+            expect(mine.map((t) => t.blockNumber)).toEqual(
+                Array.from({ length: Math.min(count, 100) }, (_, i) => count - i)
+            );
+        }
+    );
+
+    it('keeps transfers when either direction is empty', async () => {
+        expect(await holderTransfers([log(A, B, 1)], [])).toMatchObject([{ from: A, to: B }]);
+        expect(await holderTransfers([], [log(B, A, 1)])).toMatchObject([{ from: B, to: A }]);
     });
 
     it('reads a holder’s balance, 0x0 when the call fails', async () => {
