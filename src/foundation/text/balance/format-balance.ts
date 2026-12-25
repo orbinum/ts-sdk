@@ -7,8 +7,9 @@ import type { FormatOptions } from './format-options';
  *
  * Takes a bigint, a decimal or `0x` integer string, or an integer number: always the
  * smallest unit, never an already-decimal amount, so how an input is spelled never
- * changes its scale. Bigint arithmetic only, so nothing past 2^53 loses precision.
- * Anything else (a fraction, grouped digits, scientific notation, a leading `+`, more
+ * changes its scale. Numbers use their represented integer value; pass a bigint or
+ * integer string to avoid rounding before this call beyond the safe integer range.
+ * Anything else (a fraction, grouped digits, scientific notation in a string, a leading `+`, more
  * than `MAX_RAW_LENGTH` characters), `null`, and `decimals` or `precision` outside 0 to 255
  * render as zero: a balance nobody can
  * explain is worse than a visible zero.
@@ -24,7 +25,7 @@ export function formatBalance(
     if (raw === null || raw === undefined) return zero;
     if (!Number.isInteger(precision) || precision < 0 || precision > 255) return zero;
     if (typeof raw === 'number' && !Number.isInteger(raw)) return zero;
-    const rawStr = String(raw).trim();
+    const rawStr = typeof raw === 'number' ? BigInt(raw).toString() : String(raw).trim();
     if (!rawStr || rawStr.length > MAX_RAW_LENGTH || !isBigIntLikeInteger(rawStr)) return zero;
     try {
         const formatted = normalizeDecimalForDisplay(

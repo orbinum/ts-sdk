@@ -75,6 +75,13 @@ describe('formatBalance — bigint input', () => {
 });
 
 describe('formatBalance — number input', () => {
+    it('keeps integer numbers when JavaScript prints them in exponential notation', () => {
+        expect(formatBalance(1e21)).toBe('1,000 ORB');
+        expect(formatBalance(-1e21)).toBe('-1,000 ORB');
+        expect(formatBalance('1e21')).toBe('0 ORB');
+        expect(formatBalance(Number.MAX_VALUE)).toBe('0 ORB');
+    });
+
     it('accepts number 0 as zero', () => {
         expect(formatBalance(0)).toBe('0 ORB');
     });
