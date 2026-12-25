@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `EvmExplorer.getTokenTransfers` now returns up to 100 distinct holder transfers,
+  counting self-transfers once and ordering logs within each block newest first.
+
 ## [0.2.0] - 2026-12-22
 
 ### Changed
