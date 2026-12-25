@@ -12,6 +12,7 @@ const rpc = async (method, params = []) => {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ id: 1, jsonrpc: '2.0', method, params }),
     });
+    if (!res.ok) throw new Error(`${method}: HTTP ${res.status}`);
     const body = await res.json();
     if (body.error) throw new Error(`${method}: ${body.error.message}`);
     return body.result;
@@ -19,6 +20,9 @@ const rpc = async (method, params = []) => {
 
 const { specVersion } = await rpc('state_getRuntimeVersion');
 const hex = await rpc('state_call', ['Metadata_metadata_at_version', '0x0f000000']);
+if (hex === '0x00') {
+    throw new Error(`runtime spec ${specVersion} does not support metadata v15`);
+}
 const bytes = Buffer.from(hex.slice(2), 'hex');
 // Option<OpaqueMetadata>: 0x01, then a compact length.
 const mode = bytes[1] & 3;
