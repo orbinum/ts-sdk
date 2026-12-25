@@ -41,7 +41,7 @@
         "format": "oxfmt \"src/**/*.ts\" \"tests/**/*.ts\" \"wasm/**/*.ts\"",
         "format:check": "oxfmt --check \"src/**/*.ts\" \"tests/**/*.ts\" \"wasm/**/*.ts\"",
         "check": "npm run typecheck:all && npm run lint && npm run arch && npm run format:check && npm run build && npm run test",
-        "clean": "rm -rf dist node_modules package-lock.json yarn.lock pnpm-lock.yaml",
+        "clean": "node -e \"for (const dir of ['dist', 'dist-wasm']) require('node:fs').rmSync(dir, { recursive: true, force: true })\"",
         "gen:events": "node scripts/gen-event-fields.mjs && oxfmt src/chain/runtime/generated"
     },
     "repository": {
