@@ -18,6 +18,7 @@ pnpm install --frozen-lockfile
 | Command | What it does |
 | --- | --- |
 | `pnpm build` | Builds `dist/` with tsdown |
+| `pnpm clean` | Removes `dist/` and `dist-wasm/` without deleting installed dependencies or lockfiles |
 | `pnpm build:wasm` | Builds `dist-wasm/orbinum-verify.wasm` (needs Javy on the `PATH`) |
 | `pnpm typecheck` | Type-checks `src/` |
 | `pnpm typecheck:all` | Type-checks `src/` and `tests/` |
