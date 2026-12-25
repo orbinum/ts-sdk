@@ -2,5 +2,5 @@
 export function truncateMiddle(str: string, start: number, end: number): string {
     if (!str) return '';
     if (str.length <= start + end + 1) return str;
-    return `${str.slice(0, start)}…${str.slice(-end)}`;
+    return `${str.slice(0, start)}…${end === 0 ? '' : str.slice(-end)}`;
 }
