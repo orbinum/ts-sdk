@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`staking.config()` keeps `nominatorUnbondDuration` right across an era change.** It checked
+  the runtime's value, read at the best block, against the finalized era, so until the change
+  was finalized it returned the full `bondingDuration` (28 eras instead of 2). Both are now read
+  at the best block, as the private exit quote already did.
+
 ## [0.2.0] - 2026-12-22
 
 ### Changed

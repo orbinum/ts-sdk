@@ -430,8 +430,8 @@ describe('StakingModule reads', () => {
         expect(account.nominations).toEqual({ targets: [BOB], submittedIn: 4 });
     });
 
-    it('reads the config with the active era’s start, or null without it', async () => {
-        const config = (era: unknown, fastUnbond: unknown = [7, 28, 2]) => {
+    it('reads the config with the active era’s start, or null without it, and the unbonding of an era not finalized yet', async () => {
+        const config = (era: unknown, fastUnbond: unknown = [7, 28, 2], bestEra = era) => {
             const value = <T>(v: T) => ({ getValue: vi.fn().mockResolvedValue(v) });
             const client = {
                 trackTx: <T>(p: Promise<T>) => p,
@@ -439,7 +439,11 @@ describe('StakingModule reads', () => {
                 unsafe: {
                     query: {
                         Staking: {
-                            ActiveEra: value(era),
+                            ActiveEra: {
+                                getValue: vi.fn(async (opts?: { at: 'best' }) =>
+                                    opts?.at === 'best' ? bestEra : era
+                                ),
+                            },
                             CurrentEra: value(era ? 8 : undefined),
                             MinNominatorBond: value(10n),
                             MinValidatorBond: value(20n),
@@ -489,6 +493,10 @@ describe('StakingModule reads', () => {
         });
         expect(await config({ index: 7 }, [7, 27, 2])).toMatchObject({
             nominatorUnbondDuration: 28,
+        });
+        expect(await config({ index: 7 }, [8, 28, 2], { index: 8 })).toMatchObject({
+            activeEra: 7,
+            nominatorUnbondDuration: 2,
         });
     });
 
