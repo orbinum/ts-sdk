@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Licensed under Apache-2.0 instead of MIT**, with a `NOTICE` file, now part of the npm package.
+  Versions up to 0.2.0 stay under MIT.
+
 ### Fixed
 
 - **`staking.config()` keeps `nominatorUnbondDuration` right across an era change.** It checked
