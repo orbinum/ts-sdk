@@ -5,6 +5,15 @@ All notable changes to `@orbinum/ts-sdk` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-26
+
+### Fixed
+
+- **`staking.config()` keeps `nominatorUnbondDuration` right across an era change.** It checked
+  the runtime's value, read at the best block, against the finalized era, so until the change
+  was finalized it returned the full `bondingDuration` (28 eras instead of 2). Both are now read
+  at the best block, as the private exit quote already did.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added

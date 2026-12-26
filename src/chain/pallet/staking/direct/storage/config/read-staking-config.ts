@@ -1,13 +1,16 @@
 import type { SubstrateClient } from '../../../../../substrate/client';
 import type { StakingConfig } from '../../types';
 import { stakingReads } from '../staking-reads';
-import { fastUnbondOf } from './fast-unbond-of';
 import { readMaxCommission } from './read-max-commission';
+import { readNominatorUnbondDuration } from './read-nominator-unbond-duration';
 
-/** Era, minimum bonds, the commission floor and ceiling, and the era constants. */
+/**
+ * Era, minimum bonds, the commission floor and ceiling, and the era constants. The
+ * nominators' unbonding is read on its own, all at the best block: matched against the
+ * finalized era here, it would read as the full bonding duration at every era change.
+ */
 export async function readStakingConfig(substrate: SubstrateClient): Promise<StakingConfig> {
     const { query, constants } = stakingReads(substrate);
-    const best = { at: 'best' } as const;
     const [
         era,
         planned,
@@ -17,7 +20,7 @@ export async function readStakingConfig(substrate: SubstrateClient): Promise<Sta
         maxCommission,
         bonding,
         nominatorsSlashable,
-        fastUnbond,
+        nominatorUnbondDuration,
         history,
         sessions,
     ] = await Promise.all([
@@ -28,8 +31,8 @@ export async function readStakingConfig(substrate: SubstrateClient): Promise<Sta
         query.Staking.MinCommission.getValue(),
         readMaxCommission(substrate),
         constants.Staking.BondingDuration(),
-        query.Staking.AreNominatorsSlashable.getValue(best),
-        query.EraPruning.FastUnbond.getValue(best),
+        query.Staking.AreNominatorsSlashable.getValue({ at: 'best' }),
+        readNominatorUnbondDuration(substrate),
         constants.Staking.HistoryDepth(),
         constants.Staking.SessionsPerEra(),
     ]);
@@ -42,9 +45,7 @@ export async function readStakingConfig(substrate: SubstrateClient): Promise<Sta
         minCommission,
         maxCommission,
         bondingDuration: bonding,
-        nominatorUnbondDuration: nominatorsSlashable
-            ? bonding
-            : fastUnbondOf(fastUnbond, era?.index ?? 0, bonding),
+        nominatorUnbondDuration,
         nominatorsSlashable,
         historyDepth: history,
         sessionsPerEra: sessions,
